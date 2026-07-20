@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DECI Level 3</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .hover-scale { transition: transform 0.2s; }
+        .hover-scale:hover { transform: scale(1.03); }
+        
+        html.dark body {
+            background-color: #0f172a !important;
+            color: #f3f4f6 !important;
+        }
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark .text-gray-800 { color: #f3f4f6 !important; }
+        html.dark .text-gray-500 { color: #94a3b8 !important; }
+        html.dark .bg-gray-100 { background-color: #1e293b !important; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <section class="flex-grow flex items-center justify-center p-4 fade-in">
+        <div class="w-full max-w-5xl">
+            <div class="text-center mb-12">
+                <div class="text-6xl mb-4">🚀</div>
+                <h1 class="text-4xl md:text-5xl font-extrabold bg-gradient-to-l from-blue-600 to-indigo-600 bg-clip-text text-transparent">اختر مسارك التعليمي</h1>
+                <p class="text-gray-500 mt-3 text-lg">اختر أحد المسارات المتاحة للوصول إلى المحتوى التعليمي المخصص لك</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Data Science & AI -->
+                <a href="data.html" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all cursor-pointer hover-scale text-center group no-underline">
+                    <div class="text-5xl mb-4">🧠</div>
+                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">Data Science & AI</h3>
+                    <p class="text-sm text-gray-500 mt-2">تحليل البيانات، تعلم الآلة، والذكاء الاصطناعي</p>
+                    <div class="mt-4 inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-xs font-semibold">ادخل الآن →</div>
+                </a>
+
+                <!-- 2. Embedded Systems & Robotics -->
+                <a href="embedded.html" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all cursor-pointer hover-scale text-center group no-underline">
+                    <div class="text-5xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">Embedded Systems & Robotics</h3>
+                    <p class="text-sm text-gray-500 mt-2">أنظمة مدمجة، روبوتات، وإنترنت الأشياء</p>
+                    <div class="mt-4 inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-xs font-semibold">ادخل الآن →</div>
+                </a>
+
+                <!-- 3. Web Development -->
+                <a href="web.html" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all cursor-pointer hover-scale text-center group no-underline">
+                    <div class="text-5xl mb-4">🌐</div>
+                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">Web Development</h3>
+                    <p class="text-sm text-gray-500 mt-2">تطوير الواجهات والخوادم وتطبيقات الويب</p>
+                    <div class="mt-4 inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-xs font-semibold">ادخل الآن →</div>
+                </a>
+
+                <!-- 4. Cyber Security -->
+                <a href="cyber.html" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all cursor-pointer hover-scale text-center group no-underline">
+                    <div class="text-5xl mb-4">🔒</div>
+                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">Cyber Security</h3>
+                    <p class="text-sm text-gray-500 mt-2">أمن المعلومات، الاختبار الاختراقي، والحماية</p>
+                    <div class="mt-4 inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-xs font-semibold">ادخل الآن →</div>
+                </a>
+
+                <!-- 5. Digital Arts -->
+                <a href="digital-art.html" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:shadow-xl transition-all cursor-pointer hover-scale text-center group no-underline">
+                    <div class="text-5xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition">Digital Arts</h3>
+                    <p class="text-sm text-gray-500 mt-2">فنون رقمية، تصميم، وسائط متعددة</p>
+                    <div class="mt-4 inline-block px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-xs font-semibold">ادخل الآن →</div>
+                </a>
+            </div>
+
+            <div class="text-center mt-8 text-xs text-gray-400">
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition">🌙 تبديل الوضع</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // تطبيق الثيم المحفوظ
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+</body>
+</html>

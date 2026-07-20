@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Science & AI - المنصة التعليمية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        .hover-scale { transition: transform 0.2s; }
+        .hover-scale:hover { transform: scale(1.03); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        html.dark body {
+            background-color: #0f172a !important;
+            color: #f3f4f6 !important;
+        }
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark header {
+            background-image: linear-gradient(to right, #1e293b, #0f172a) !important;
+        }
+        html.dark footer {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark select, html.dark input[type="radio"] {
+            background-color: #334155 !important;
+            color: #ffffff !important;
+            border-color: #475569 !important;
+        }
+        html.dark .text-gray-800 { color: #f3f4f6 !important; }
+        html.dark .text-gray-600 { color: #cbd5e1 !important; }
+        html.dark .bg-gray-50 { background-color: #0f172a !important; }
+        html.dark .bg-gray-100 { background-color: #1e293b !important; }
+        html.dark .border-gray-100, html.dark .border-gray-200 { border-color: #334155 !important; }
+        html.dark .bg-blue-50 { background-color: #1e3a5f !important; }
+        html.dark .bg-indigo-50 { background-color: #1e2a5f !important; }
+        html.dark .bg-slate-50 { background-color: #1a1e2e !important; }
+        html.dark .bg-emerald-50 { background-color: #064e3b !important; }
+        html.dark .bg-amber-50 { background-color: #78350f !important; }
+        html.dark .bg-red-50 { background-color: #7f1d1d !important; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <!-- ====== المحتوى ====== -->
+    <div class="flex-grow flex flex-col">
+
+        <header class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white shadow-lg sticky top-0 z-50">
+            <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center justify-between w-full md:w-auto gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white text-blue-700 p-2 rounded-xl font-bold text-xl shadow-inner">🧠</div>
+                        <div>
+                            <h1 class="text-xl font-bold tracking-wide">Data Science & AI</h1>
+                            <p class="text-xs text-blue-200">تحليل البيانات، تعلم الآلة، والذكاء الاصطناعي</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="index.html" class="p-2 rounded-xl bg-blue-900/40 border border-blue-500/30 hover:bg-blue-800/60 transition text-sm" title="العودة لاختيار المسار">
+                            ⬅️
+                        </a>
+                        <button onclick="toggleDarkMode()" id="dark-mode-btn" class="p-2.5 rounded-xl bg-blue-900/40 border border-blue-500/30 hover:bg-blue-800/60 transition-all text-lg cursor-pointer" title="تبديل الوضع الليلي">
+                            🌙
+                        </button>
+                    </div>
+                </div>
+                
+                <nav class="flex flex-wrap justify-center bg-blue-900/40 p-1 rounded-xl border border-blue-500/30 gap-1 sm:gap-0">
+                    <button id="nav-summaries-btn" onclick="switchView('summaries')" class="px-4 py-2 rounded-lg font-medium text-sm transition-all bg-white text-blue-700 shadow-md">
+                        📚 ملخصات الأسابيع
+                    </button>
+                    <button id="nav-bank-btn" onclick="switchView('bank')" class="px-4 py-2 rounded-lg font-medium text-sm transition-all text-white hover:bg-blue-800/50">
+                        📂 بنك الأسئلة
+                    </button>
+                    <button id="nav-exam-btn" onclick="switchView('exam')" class="px-4 py-2 rounded-lg font-medium text-sm transition-all text-white hover:bg-blue-800/50">
+                        ⏱️ اختبر نفسك (15س)
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8 flex-grow max-w-5xl">
+            
+            <!-- ====== SUMMARIES VIEW ====== -->
+            <section id="summaries-view" class="space-y-6 fade-in">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold">ملخصات المنهج الأسبوعية</h2>
+                    <p class="text-sm text-gray-500 mt-1">تابع خطتك الدراسية أسبوع بأسبوع وقم بتحميل المحاضرات والملخصات المباشرة من Google Drive.</p>
+                </div>
+                <div id="summaries-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ====== BANK VIEW ====== -->
+            <section id="bank-view" class="hidden space-y-6 fade-in">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold">مستودع الأسئلة الشامل</h2>
+                        <p class="text-sm text-gray-500 mt-1">تصفح جميع الأسئلة المتوفرة واطلع على التحليل التفصيلي لكل إجابة.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2">
+                            <label for="category-filter" class="text-sm font-semibold text-gray-600 whitespace-nowrap">التصنيف:</label>
+                            <select id="category-filter" onchange="filterBankQuestions()" class="bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none">
+                                <option value="all">كل التصنيفات</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="week-filter" class="text-sm font-semibold text-gray-600 whitespace-nowrap">الأسبوع:</label>
+                            <select id="week-filter" onchange="filterBankQuestions()" class="bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none">
+                                <option value="all">كل الأسابيع</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div id="bank-questions-container" class="space-y-4"></div>
+            </section>
+
+            <!-- ====== EXAM VIEW ====== -->
+            <section id="exam-view" class="hidden space-y-6 fade-in">
+                <div id="exam-start-card" class="bg-white border p-8 rounded-2xl shadow-md text-center max-w-xl mx-auto space-y-6 my-8">
+                    <div class="w-16 h-16 bg-blue-50 text-blue-600 flex items-center justify-center rounded-full text-3xl mx-auto">⏱️</div>
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-bold">إعداد الاختبار العشوائي</h2>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            سيقوم النظام بسحب **15 سؤالاً عشوائياً** من الأسابيع التي تختارها.
+                        </p>
+                    </div>
+                    
+                    <!-- اختيار الأسابيع -->
+                    <div class="bg-gray-50 p-4 rounded-xl border text-right space-y-3">
+                        <span class="text-sm font-bold block text-gray-700">📚 اختر الأسابيع التي تريد الامتحان فيها:</span>
+                        <div class="flex flex-wrap gap-3 justify-center" id="week-selection-container"></div>
+                        <div class="flex items-center gap-4 justify-center mt-2">
+                            <button onclick="selectAllWeeks()" class="text-xs bg-blue-100 hover:bg-blue-200 text-blue-700 px-3 py-1 rounded-lg transition">✅ تحديد الكل</button>
+                            <button onclick="deselectAllWeeks()" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-lg transition">❌ إلغاء الكل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-xl border text-right space-y-3">
+                        <span class="text-sm font-bold block text-gray-700">⏰ هل تريد تشغيل مؤقت للاختبار؟</span>
+                        <div class="flex items-center gap-6">
+                            <label class="flex items-center gap-2 cursor-pointer text-sm">
+                                <input type="radio" name="timer-toggle" value="yes" checked class="w-4 h-4 text-blue-600">
+                                نعم، تشغيل مؤقت تنازلي (20 دقيقة)
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-sm">
+                                <input type="radio" name="timer-toggle" value="no" class="w-4 h-4 text-blue-600">
+                                لا، حل بدون وقت (مفتوح)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="startExam()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md transform hover:-translate-y-0.5 cursor-pointer">
+                        ابدأ الاختبار الآن 🚀
+                    </button>
+                </div>
+
+                <div id="exam-active-card" class="hidden space-y-6">
+                    <div class="bg-white p-4 rounded-xl shadow-md border flex flex-col sm:flex-row justify-between items-center gap-4 sticky top-20 z-40 bg-opacity-95 backdrop-blur-sm">
+                        <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                            <span id="exam-progress-text" class="text-sm font-bold">السؤال 1 من 15</span>
+                            <span id="exam-timer-display" class="hidden text-sm font-bold bg-red-50 text-red-700 px-3 py-1 rounded-lg border border-red-200 animate-pulse">
+                                ⏳ الوقت المتبقي: 20:00
+                            </span>
+                        </div>
+                        <div class="w-full sm:w-1/3 bg-gray-100 h-2 rounded-full overflow-hidden">
+                            <div id="exam-progress-bar" class="bg-blue-600 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border space-y-2">
+                        <div class="flex justify-between items-center text-xs text-gray-500">
+                            <span class="font-bold">🗺️ خريطة الأسئلة المباشرة:</span>
+                            <div class="flex gap-3">
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 bg-yellow-400 rounded-sm"></span> مؤجل لـ مراجعة</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 bg-blue-600 rounded-sm"></span> تم حله</span>
+                            </div>
+                        </div>
+                        <div id="exam-navigation-map" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div id="exam-questions-container" class="space-y-6"></div>
+
+                    <div class="flex justify-end pt-4">
+                        <button onclick="submitExam()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                            إنهاء وتسليم الاختبار ✅
+                        </button>
+                    </div>
+                </div>
+
+                <div id="exam-result-card" class="hidden space-y-6">
+                    <div class="bg-white p-8 rounded-2xl shadow-md border text-center max-w-2xl mx-auto space-y-6">
+                        <h2 class="text-2xl font-bold">تم اكتمال الاختبار وتصحيحه!</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-gray-50 p-6 rounded-2xl border">
+                            <div class="text-center">
+                                <span class="text-xs font-bold text-gray-400 block mb-1">النتيجة الإجمالية</span>
+                                <span id="exam-score-num" class="text-4xl font-extrabold text-blue-600">0 / 15</span>
+                                <div id="exam-score-percent" class="text-xs font-semibold text-gray-500 mt-1">0%</div>
+                            </div>
+                            <div class="text-right border-r sm:border-r border-t sm:border-t-0 border-gray-200 pt-4 sm:pt-0 pr-0 sm:pr-4">
+                                <h4 class="text-sm font-bold text-indigo-700 flex items-center gap-1">🤖 مستشار الذكاء الاصطناعي:</h4>
+                                <p id="weakness-analysis-text" class="text-xs text-gray-600 mt-1.5 leading-relaxed">جاري تحليل أدائك...</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 justify-center">
+                            <button onclick="startExam()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-5 rounded-xl text-sm transition-all cursor-pointer">🔄 إعادة الاختبار</button>
+                            <button onclick="switchView('bank')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 px-5 rounded-xl text-sm transition-all cursor-pointer">📂 الانتقال للبنك</button>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold mt-8 mb-2">📋 مراجعة وتفنيد إجاباتك بالتفصيل:</h3>
+                        <div id="exam-review-container" class="space-y-4"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-white border-t border-gray-200 mt-12 py-6 text-center text-sm text-gray-400">
+            <div class="container mx-auto px-4">منصة بنك الأسئلة والملخصات المتكاملة والمتقدمة © 2026</div>
+        </footer>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ====== JAVASCRIPT ====== -->
+    <!-- ============================================================ -->
+    <script>
+        // ============================================================
+        //  DATA - DATA SCIENCE
+        // ============================================================
+        
+        const weeklySummaries = [
+            {
+                id: 1,
+                title: "Week 9 - الاسبوع التاسع",
+                description: "يركز الملف على مهارات التحليل الاستكشافي للبيانات (EDA) باستخدام مكتبتي Pandas و Matplotlib في بايثون. يشرح كيفية فحص توزيع المتغيرات الفردية (Univariate Analysis) عبر المدرجات التكرارية والمخططات الصندوقية (Box Plots)، ودراسة العلاقات الثنائية (Bivariate Analysis)، وحساب مصفوفات الارتباط لكشف الأنماط الجغرافية والقيم الشاذة (Outliers) باستخدام الـ IQR. الهدف هو تمكين المتعلم من صياغة تقارير تحليلية موجزة تلخص القصص المخفية وراء الأرقام وتقديم توصيات عملية.",
+                drive_link: "https://drive.google.com/file/d/1-npiuNryHyvDLOPybVG_5qzLqvr_Aj59/view"
+            },
+            {
+                id: 2,
+                title: "Week 13 - الاسبوع الثالث عشر",
+                description: "يركز الملف على بناء وتصميم قواعد البيانات العلاجية من الصفر وبشكل احترافي. يشرح خطوة بخطوة كيفية تحديد الكيانات (Entities)، وملء الأعمدة، وتعيين المفاتيح الأساسية (Primary Keys) والأجنبية (Foreign Keys) لحل مشكلة العلاقات المتعددة (Many-to-Many) عبر الجداول الوسيطة. يهدف الملف إلى تمكين المتعلم من رسم مخططات الـ ERD باستخدام علامات Crow's Foot لفهم كيفية ترابط البيانات وتدفقها داخل النظام بشكل منطقي وسليم.",
+                drive_link: "https://drive.google.com/file/d/1KO3Wjlu5avFpLAj8fERZk-pARLqkWFkF/view?usp=drive_link"
+            },
+            {
+                id: 3,
+                title: "Week 14 - الاسبوع الرابع عشر",
+                description: "يركز الملف على بناء وتصميم قواعد البيانات العلاجية من الصفر وبشكل احترافي. يشرح خطوة بخطوة كيفية تحديد الكيانات (Entities)، وملء الأعمدة، وتعيين المفاتيح الأساسية (Primary Keys) والأجنبية (Foreign Keys) لحل مشكلة العلاقات المتعددة (Many-to-Many) عبر الجداول الوسيطة. يهدف الملف إلى تمكين المتعلم من رسم مخططات الـ ERD باستخدام علامات Crow's Foot لفهم كيفية ترابط البيانات وتدفقها داخل النظام بشكل منطقي وسليم.",
+                drive_link: "https://drive.google.com/file/d/1KO3Wjlu5avFpLAj8fERZk-pARLqkWFkF/view?usp=drive_link"
+            }
+        ];
+
+        const questionsData = [
+    {
+        "id": 1,
+        "week": 9,
+        "question": "A data scientist has just finished cleaning a dataset and now wants to understand its structure, distributions, and relationships before building any model. Which phase of the workflow are they entering?",
+        "options": [
+            {"key": "A", "text": "Data Collection – gathering additional records to supplement the dataset"},
+            {"key": "B", "text": "Exploratory Data Analysis – investigating the data to uncover patterns and form questions"},
+            {"key": "C", "text": "Feature Scaling – normalising variables for model readiness"},
+            {"key": "D", "text": "Model Evaluation – checking how well predictions match reality"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "Exploratory Data Analysis (EDA) is the phase where analysts investigate the data to understand its structure, distributions, and relationships before building models.",
+            "why_others_incorrect": {
+                "A": "Data Collection is the phase of gathering data, not understanding its structure.",
+                "C": "Feature Scaling is a preprocessing step done after EDA, not the phase of understanding data.",
+                "D": "Model Evaluation is done after building models, not before."
+            }
+        },
+        "metadata": {"category": "EDA Process", "difficulty": "Easy"}
+    },
+    {
+        "id": 2,
+        "week": 9,
+        "question": "EDA is described as a 'question-driven process, not a sequence of default function calls.' What does this mean in practice?",
+        "options": [
+            {"key": "A", "text": "Analysts must avoid using any built-in Pandas or Matplotlib functions during EDA"},
+            {"key": "B", "text": "EDA questions must be submitted to a manager before any code is written"},
+            {"key": "C", "text": "Every visualisation or statistic produced during EDA should be motivated by a specific question about the data"},
+            {"key": "D", "text": "The analyst should run all possible charts first and then form questions from the results"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "EDA is question-driven, meaning each analysis step should be motivated by a specific question about the data rather than running functions arbitrarily.",
+            "why_others_incorrect": {
+                "A": "EDA uses Pandas and Matplotlib functions; the point is to use them purposefully, not avoid them.",
+                "B": "Questions don't need manager approval; they guide the analysis process internally.",
+                "D": "Running all charts first without questions is the opposite of being question-driven."
+            }
+        },
+        "metadata": {"category": "EDA Process", "difficulty": "Easy"}
+    },
+    {
+        "id": 3,
+        "week": 9,
+        "question": "Which of the following correctly lists the five EDA phases in their proper sequence?",
+        "options": [
+            {"key": "A", "text": "Bivariate analysis → Univariate analysis → Pattern recognition → Correlation checking → Insight generation"},
+            {"key": "B", "text": "Correlation checking → Univariate analysis → Bivariate analysis → Insight generation → Pattern recognition"},
+            {"key": "C", "text": "Insight generation → Pattern recognition → Univariate analysis → Bivariate analysis → Correlation checking"},
+            {"key": "D", "text": "Univariate analysis → Bivariate analysis → Correlation checking → Pattern recognition → Insight generation"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "The correct sequence is: Univariate analysis (single variable) → Bivariate analysis (two variables) → Correlation checking → Pattern recognition → Insight generation.",
+            "why_others_incorrect": {
+                "A": "Starts with Bivariate before Univariate, which is incorrect order.",
+                "B": "Starts with Correlation checking before Univariate analysis.",
+                "C": "Starts with Insight generation, which should be the final phase."
+            }
+        },
+        "metadata": {"category": "EDA Process", "difficulty": "Easy"}
+    },
+    {
+        "id": 4,
+        "week": 9,
+        "question": "A student calls df['age'].describe() on a survey dataset. Which of the following pieces of information does this single call NOT directly provide?",
+        "options": [
+            {"key": "A", "text": "The correlation between age and income"},
+            {"key": "B", "text": "The mean age across all respondents"},
+            {"key": "C", "text": "The minimum and maximum recorded age"},
+            {"key": "D", "text": "The number of non-null age values"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "df.describe() provides statistics for a single column (count, mean, std, min, max, quartiles). It does not provide correlation between two variables.",
+            "why_others_incorrect": {
+                "B": "Mean is provided by describe().",
+                "C": "Min and max are provided by describe().",
+                "D": "Count (non-null values) is provided by describe()."
+            }
+        },
+        "metadata": {"category": "EDA Univariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 5,
+        "week": 9,
+        "question": "A box plot of 'delivery_time_minutes' shows a long upper whisker and several dots above it. What does this tell the analyst?",
+        "options": [
+            {"key": "A", "text": "The delivery times are symmetrically distributed around the median"},
+            {"key": "B", "text": "The distribution is left-skewed with most deliveries being slow"},
+            {"key": "C", "text": "The distribution is right-skewed and some deliveries took unusually long"},
+            {"key": "D", "text": "The variable has no central tendency and the data is random"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "A long upper whisker with dots (outliers) above it indicates right-skewness, where some values are unusually high (long delivery times).",
+            "why_others_incorrect": {
+                "A": "Symmetrical distribution would show equal whiskers, not a long upper one.",
+                "B": "Left-skewed would show a long lower whisker, not upper.",
+                "D": "Box plots show central tendency (median); random data would not show this pattern."
+            }
+        },
+        "metadata": {"category": "EDA Univariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 6,
+        "week": 9,
+        "question": "An analyst calls df['city'].value_counts() and finds that 'Cairo' appears 1,200 times while 'Alexandria' appears 80 times. This is best described as:",
+        "options": [
+            {"key": "A", "text": "A bivariate relationship between city and frequency"},
+            {"key": "B", "text": "A class imbalance in the categorical variable 'city'"},
+            {"key": "C", "text": "A missing value pattern across the city column"},
+            {"key": "D", "text": "An outlier in the numeric data"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "When one category (Cairo) has significantly more observations than another (Alexandria), this is called class imbalance in a categorical variable.",
+            "why_others_incorrect": {
+                "A": "This is univariate analysis of one variable (city), not bivariate.",
+                "C": "Missing values are not mentioned; all values are present.",
+                "D": "City is categorical, not numeric; outliers apply to numeric data."
+            }
+        },
+        "metadata": {"category": "EDA Univariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 7,
+        "week": 9,
+        "question": "A data scientist finishes cleaning a delivery-time dataset using the pipeline from Week 8. Their manager asks: 'Do longer distances lead to longer delivery times?' At what phase of EDA does the analyst begin investigating this question?",
+        "options": [
+            {"key": "A", "text": "Bivariate analysis – exploring the relationship between two variables"},
+            {"key": "B", "text": "Insight generation – writing the three-sentence summary"},
+            {"key": "C", "text": "Pattern recognition – identifying recurring trends"},
+            {"key": "D", "text": "Univariate analysis – analysing one variable at a time"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "The question asks about the relationship between two variables (distance and delivery time), which is the definition of bivariate analysis.",
+            "why_others_incorrect": {
+                "B": "Insight generation comes after analysis, not at the beginning.",
+                "C": "Pattern recognition happens after correlation checking.",
+                "D": "Univariate analysis looks at one variable at a time, not relationships."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 8,
+        "week": 9,
+        "question": "df['price'].describe() returns a mean of 250 and a max of 12,000. A box plot of the same column shows the upper whisker at approximately 600. What should the analyst infer?",
+        "options": [
+            {"key": "A", "text": "The box plot is broken because its whisker should never be lower than the mean"},
+            {"key": "B", "text": "The mean is wrong – describe() is unreliable for skewed distributions"},
+            {"key": "C", "text": "The price column needs to be re-scaled before any EDA can continue"},
+            {"key": "D", "text": "There are likely extreme high-value outliers pulling the mean above the bulk of the distribution"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "A mean of 250 with a max of 12,000 and upper whisker at 600 suggests extreme outliers are pulling the mean upward significantly.",
+            "why_others_incorrect": {
+                "A": "The box plot is not broken; whiskers can be lower than the mean in skewed distributions.",
+                "B": "describe() is reliable; the issue is outliers affecting the mean.",
+                "C": "Re-scaling is not necessary before EDA; understanding the distribution is the goal."
+            }
+        },
+        "metadata": {"category": "EDA Univariate", "difficulty": "Medium"}
+    },
+    {
+        "id": 9,
+        "week": 9,
+        "question": "A histogram of 'customer_age' shows a large cluster between 18 and 25, a smaller cluster between 45 and 55, and very few values outside these ranges. How should the analyst describe this distribution?",
+        "options": [
+            {"key": "A", "text": "Bimodal – two distinct peaks suggest two different customer segments"},
+            {"key": "B", "text": "Normally distributed – most values fall near a single central peak"},
+            {"key": "C", "text": "Right-skewed – a long tail extends toward higher age values"},
+            {"key": "D", "text": "Uniform – customers are spread evenly across all age values"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "Two distinct peaks (clusters) indicate a bimodal distribution, suggesting two different customer segments (young adults and middle-aged).",
+            "why_others_incorrect": {
+                "B": "Normal distribution has one central peak, not two.",
+                "C": "Right-skewed would have a long tail to the right, not two peaks.",
+                "D": "Uniform would show roughly equal frequencies across all age values."
+            }
+        },
+        "metadata": {"category": "EDA Univariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 10,
+        "week": 9,
+        "question": "An analyst wants to show whether students who attend more classes tend to score higher in exams. Which chart type is most appropriate?",
+        "options": [
+            {"key": "A", "text": "Bar chart – to compare average scores across attendance categories"},
+            {"key": "B", "text": "Histogram – to show the distribution of class attendance"},
+            {"key": "C", "text": "Line chart – to trace how scores change across an ordered time sequence"},
+            {"key": "D", "text": "Scatter plot – to reveal the relationship between two continuous numeric variables"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "Both 'classes attended' and 'exam scores' are continuous numeric variables, making a scatter plot the best choice to show their relationship.",
+            "why_others_incorrect": {
+                "A": "Bar charts are for categorical vs numeric, not two continuous variables.",
+                "B": "Histograms show distribution of one variable, not relationships.",
+                "C": "Line charts require a time-based x-axis, which is not present here."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 11,
+        "week": 9,
+        "question": "df.corr() shows r = -0.74 between 'hours_of_sleep' and 'error_rate_at_work'. Which statement correctly interprets this value?",
+        "options": [
+            {"key": "A", "text": "A negative r means the two variables are completely independent and unrelated"},
+            {"key": "B", "text": "More sleep causes fewer errors – r = -0.74 proves a causal relationship"},
+            {"key": "C", "text": "There is a strong negative linear relationship: employees who sleep more tend to make fewer errors"},
+            {"key": "D", "text": "The value -0.74 indicates data quality problems that invalidate the analysis"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "r = -0.74 indicates a strong negative linear relationship: as sleep hours increase, error rates tend to decrease.",
+            "why_others_incorrect": {
+                "A": "A negative correlation shows a relationship, not independence.",
+                "B": "Correlation does not prove causation; it only measures association.",
+                "D": "A strong correlation like -0.74 does not indicate data quality problems."
+            }
+        },
+        "metadata": {"category": "EDA Correlation", "difficulty": "Easy"}
+    },
+    {
+        "id": 12,
+        "week": 9,
+        "question": "For a numeric column with Q1 = 30 and Q3 = 50, what is the lower IQR outlier bound?",
+        "options": [
+            {"key": "A", "text": "0"},
+            {"key": "B", "text": "10"},
+            {"key": "C", "text": "-10"},
+            {"key": "D", "text": "20"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "IQR = Q3 - Q1 = 50 - 30 = 20. Lower bound = Q1 - 1.5 × IQR = 30 - 30 = 0.",
+            "why_others_incorrect": {
+                "B": "10 is Q1 - IQR, not Q1 - 1.5 × IQR.",
+                "C": "-10 would require Q1 - 2 × IQR, which is not the IQR method.",
+                "D": "20 is the IQR value itself, not the bound."
+            }
+        },
+        "metadata": {"category": "EDA Outliers", "difficulty": "Medium"}
+    },
+    {
+        "id": 13,
+        "week": 9,
+        "question": "A line chart of monthly app downloads shows values that climb steadily from January to December for three consecutive years. This is best described as:",
+        "options": [
+            {"key": "A", "text": "A directional trend – downloads consistently increase over time"},
+            {"key": "B", "text": "An outlier – the growth rate exceeds what the IQR bounds allow"},
+            {"key": "C", "text": "A recurring pattern – the same peak occurs every month"},
+            {"key": "D", "text": "Random noise – the pattern is too consistent to be meaningful"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "Steady increase from January to December across three years indicates a consistent upward directional trend over time.",
+            "why_others_incorrect": {
+                "B": "Outliers are individual extreme values, not sustained growth patterns.",
+                "C": "Recurring patterns repeat within each cycle (e.g., monthly), not show overall growth.",
+                "D": "Random noise would show no clear pattern, not a consistent increase."
+            }
+        },
+        "metadata": {"category": "EDA Pattern Recognition", "difficulty": "Easy"}
+    },
+    {
+        "id": 14,
+        "week": 9,
+        "question": "A line chart of weekly website traffic shows a consistent dip every Saturday and Sunday across twelve months. This is best classified as:",
+        "options": [
+            {"key": "A", "text": "An outlier – weekend traffic is unexpectedly low"},
+            {"key": "B", "text": "A recurring pattern – the same structure repeats on a predictable cycle"},
+            {"key": "C", "text": "A trend – traffic is gradually declining over the year"},
+            {"key": "D", "text": "Random noise – the dips occur by chance and carry no meaning"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "Consistent dips every Saturday and Sunday across twelve months indicate a recurring weekly pattern.",
+            "why_others_incorrect": {
+                "A": "Outliers are unexpected; this pattern is expected and consistent.",
+                "C": "A trend would show gradual change over the year, not weekly cycles.",
+                "D": "The pattern is too consistent to be random noise."
+            }
+        },
+        "metadata": {"category": "EDA Pattern Recognition", "difficulty": "Easy"}
+    },
+    {
+        "id": 15,
+        "week": 9,
+        "question": "Using the IQR method, an analyst calculates Q1 = 40, Q3 = 70 for a 'transaction_value' column. Any value above ______ is flagged as an outlier.",
+        "options": [
+            {"key": "A", "text": "100"},
+            {"key": "B", "text": "110"},
+            {"key": "C", "text": "115"},
+            {"key": "D", "text": "85"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "IQR = Q3 - Q1 = 70 - 40 = 30. Upper bound = Q3 + 1.5 × IQR = 70 + 45 = 115.",
+            "why_others_incorrect": {
+                "A": "100 is Q3 + IQR, not Q3 + 1.5 × IQR.",
+                "B": "110 is close but 1.5 × IQR = 45, so 70 + 45 = 115.",
+                "D": "85 is Q3 + 0.5 × IQR, not the IQR outlier bound."
+            }
+        },
+        "metadata": {"category": "EDA Outliers", "difficulty": "Medium"}
+    },
+    {
+        "id": 16,
+        "week": 9,
+        "question": "A scatter plot of employee salaries vs. years of experience shows one point far above the main cluster at 30 years of experience. The IQR bounds confirm the salary is outside normal range. What is the correct next step?",
+        "options": [
+            {"key": "A", "text": "Delete the record immediately, because all outliers must be removed before EDA continues"},
+            {"key": "B", "text": "Ignore it completely – EDA does not involve inspecting any individual data points at all"},
+            {"key": "C", "text": "Increase the scatter plot bin size so the outlier merges back into the main cluster"},
+            {"key": "D", "text": "Investigate the point individually – it may be an error, a rare case, or a real executive"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "Outliers should be investigated individually to determine if they are errors, rare but valid cases, or meaningful anomalies (e.g., an executive).",
+            "why_others_incorrect": {
+                "A": "Outliers should not be deleted automatically; they may contain valuable information.",
+                "B": "EDA includes inspecting individual points, especially outliers.",
+                "C": "Manipulating bin size to hide outliers is poor practice and misleading."
+            }
+        },
+        "metadata": {"category": "EDA Outliers", "difficulty": "Medium"}
+    },
+    {
+        "id": 17,
+        "week": 9,
+        "question": "df.corr() returns a value of -0.82 between 'screen_time' and 'sleep_hours'. How should this be interpreted?",
+        "options": [
+            {"key": "A", "text": "A negative correlation means the two variables are completely unrelated to one another here"},
+            {"key": "B", "text": "A strong negative linear relationship: more screen time tends to mean fewer sleep hours"},
+            {"key": "C", "text": "Screen time directly reduces sleep – the negative sign proves a causal relationship"},
+            {"key": "D", "text": "The value -0.82 signals data quality problems that must be fixed before analysis"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "r = -0.82 indicates a strong negative linear relationship: higher screen time is associated with fewer sleep hours.",
+            "why_others_incorrect": {
+                "A": "A strong negative correlation shows a relationship, not independence.",
+                "C": "Correlation does not prove causation, only association.",
+                "D": "A strong correlation like -0.82 does not indicate data quality problems."
+            }
+        },
+        "metadata": {"category": "EDA Correlation", "difficulty": "Easy"}
+    },
+    {
+        "id": 18,
+        "week": 9,
+        "question": "A correlation heatmap shows r = 0.03 between 'shoe_size' and 'exam_score'. What can the analyst conclude?",
+        "options": [
+            {"key": "A", "text": "Larger shoe sizes cause measurably lower exam scores across the student population"},
+            {"key": "B", "text": "The data must be re-collected because a correlation this low indicates missing values"},
+            {"key": "C", "text": "There is a moderate positive relationship between shoe size and exam performance"},
+            {"key": "D", "text": "There is virtually no linear relationship between shoe size and exam score"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "r = 0.03 is very close to zero, indicating virtually no linear relationship between shoe size and exam scores.",
+            "why_others_incorrect": {
+                "A": "A negative causation is not supported; the correlation is near zero.",
+                "B": "Low correlation does not indicate missing values or data quality issues.",
+                "C": "0.03 is not moderate; it's essentially no correlation."
+            }
+        },
+        "metadata": {"category": "EDA Correlation", "difficulty": "Easy"}
+    },
+    {
+        "id": 19,
+        "week": 9,
+        "question": "Ice cream sales and swimming pool drownings are both highest in summer. Their correlation coefficient is r = 0.91. Which statement correctly interprets this?",
+        "options": [
+            {"key": "A", "text": "A correlation above 0.9 always implies a causal mechanism and should be reported as such"},
+            {"key": "B", "text": "Hot weather is a confounding variable – both rise in summer from the same underlying cause"},
+            {"key": "C", "text": "Ice cream sales cause drownings – an r of 0.91 is strong enough to claim causation"},
+            {"key": "D", "text": "The correlation is spurious and should be excluded from the analysis entirely right away"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "Hot weather is a confounding variable that causes both ice cream sales and swimming pool drownings to increase in summer.",
+            "why_others_incorrect": {
+                "A": "High correlation does not imply causation.",
+                "C": "Correlation does not prove causation, even with r = 0.91.",
+                "D": "Spurious correlations should be identified and explained, not necessarily excluded."
+            }
+        },
+        "metadata": {"category": "EDA Correlation", "difficulty": "Medium"}
+    },
+    {
+        "id": 20,
+        "week": 9,
+        "question": "A researcher wants to show how the price of a product changed month by month over three years. Which chart type is most appropriate?",
+        "options": [
+            {"key": "A", "text": "Box plot – to show the spread and outliers in price"},
+            {"key": "B", "text": "Histogram – to display the distribution of price values"},
+            {"key": "C", "text": "Line chart – to show price changes over time"},
+            {"key": "D", "text": "Scatter plot – to show price vs something else"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "A line chart is ideal for showing how a numeric variable changes over a time sequence (month by month).",
+            "why_others_incorrect": {
+                "A": "Box plots show distribution, not change over time.",
+                "B": "Histograms show distribution, not time-based changes.",
+                "D": "Scatter plots show relationships between two variables, not time trends."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 21,
+        "week": 9,
+        "question": "An analyst uses a pie chart to display the market share of 14 competing companies. A colleague says this is a poor choice. Why?",
+        "options": [
+            {"key": "A", "text": "Pie charts are only valid when the category total adds up to exactly 1,000"},
+            {"key": "B", "text": "Pie charts cannot handle percentages at all – they are designed for raw counts only"},
+            {"key": "C", "text": "Pie charts can only ever display a maximum of two separate categories at once"},
+            {"key": "D", "text": "With 14 slices the chart becomes unreadable; bar charts compare many categories far more clearly"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "Pie charts become unreadable with many categories (14 slices). Bar charts are clearer for comparing many categories.",
+            "why_others_incorrect": {
+                "A": "Pie charts work with any total; 1,000 is not a requirement.",
+                "B": "Pie charts can show percentages; they are designed for parts of a whole.",
+                "C": "Pie charts can display more than two categories, but become cluttered."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 22,
+        "week": 9,
+        "question": "A student wants to show whether taller students tend to weigh more. Which chart type correctly matches this analytical goal?",
+        "options": [
+            {"key": "A", "text": "Bar chart – compare height and weight as two separate categories"},
+            {"key": "B", "text": "Histogram – show the distribution of one numeric variable"},
+            {"key": "C", "text": "Line chart – connect height and weight values across a time sequence"},
+            {"key": "D", "text": "Scatter plot – reveal the relationship between two continuous numeric variables"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "Both height and weight are continuous numeric variables, making a scatter plot the best choice to show their relationship.",
+            "why_others_incorrect": {
+                "A": "Bar charts compare categorical vs numeric, not two continuous variables.",
+                "B": "Histograms show distribution of one variable, not relationships.",
+                "C": "Line charts require a time-based x-axis, which is not present."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 23,
+        "week": 9,
+        "question": "A scatter plot of 'study_hours' (x-axis) vs 'exam_score' (y-axis) shows points sloping upward from left to right. What does this pattern indicate?",
+        "options": [
+            {"key": "A", "text": "Students who study more tend to score higher — a positive co-movement between the two variables"},
+            {"key": "B", "text": "Study hours cause exam scores to increase — a proven causal relationship"},
+            {"key": "C", "text": "The chart was built incorrectly because numeric variables cannot appear on both axes"},
+            {"key": "D", "text": "The two variables are independent and the upward slope is due to random chance"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "An upward slope indicates a positive association: as study hours increase, exam scores tend to increase.",
+            "why_others_incorrect": {
+                "B": "Correlation does not prove causation.",
+                "C": "Numeric variables can appear on both axes in a scatter plot.",
+                "D": "The upward slope indicates a relationship, not random chance."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 24,
+        "week": 9,
+        "question": "An analyst wants to compare average monthly salary across four job categories. Which chart type is most appropriate for this bivariate relationship?",
+        "options": [
+            {"key": "A", "text": "Grouped bar chart — to compare the numeric average across distinct categories"},
+            {"key": "B", "text": "Histogram — to show the distribution of salary values"},
+            {"key": "C", "text": "Line chart — to show how salaries change over time"},
+            {"key": "D", "text": "Scatter plot — to show how the two numeric variables correlate"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "A grouped bar chart is ideal for comparing a numeric variable (average salary) across categorical groups (job categories).",
+            "why_others_incorrect": {
+                "B": "Histograms show distribution of one variable, not comparison across categories.",
+                "C": "Line charts require a time sequence, not categories.",
+                "D": "Scatter plots are for two continuous variables, not categorical vs numeric."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Easy"}
+    },
+    {
+        "id": 25,
+        "week": 9,
+        "question": "A scatter plot of 'temperature' vs 'ice_cream_sales' shows that as temperature increases, sales also increase. A student concludes that temperature causes ice cream sales. What is wrong with this conclusion?",
+        "options": [
+            {"key": "A", "text": "Nothing — an upward-sloping scatter plot on its own always proves a causal link"},
+            {"key": "B", "text": "The conclusion is wrong because the variables must be standardised before interpreting any direction"},
+            {"key": "C", "text": "The scatter plot shows only co-movement, not a causal mechanism; a third factor may drive both"},
+            {"key": "D", "text": "Wrong chart type — a line chart, not a scatter plot, is needed to prove causation"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "Scatter plots show association (co-movement), not causation. A third factor (e.g., weather, season) may drive both variables.",
+            "why_others_incorrect": {
+                "A": "Scatter plots do not prove causation.",
+                "B": "Standardisation is not required to interpret direction.",
+                "D": "No chart type can prove causation from observational data."
+            }
+        },
+        "metadata": {"category": "EDA Bivariate", "difficulty": "Medium"}
+    },
+    {
+        "id": 26,
+        "week": 9,
+        "question": "An analyst observes a pattern in a chart but writes only: 'Sales go up on weekdays.' According to the observation + magnitude + implication structure, what is missing?",
+        "options": [
+            {"key": "A", "text": "Nothing is missing – the sentence is already a complete analytical insight"},
+            {"key": "B", "text": "The chart type – the analyst must specify which chart produced this observation"},
+            {"key": "C", "text": "The magnitude and implication – by how much sales rise, and what action it suggests"},
+            {"key": "D", "text": "The observation itself – 'weekday sales' is not a valid or specific observation"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "The insight lacks magnitude (how much sales rise) and implication (what action to take), making it incomplete for stakeholders.",
+            "why_others_incorrect": {
+                "A": "The sentence is incomplete as an insight; it's just an observation.",
+                "B": "Chart type is not required for an insight; magnitude and implication are.",
+                "D": "The observation is valid but incomplete without magnitude and implication."
+            }
+        },
+        "metadata": {"category": "EDA Insights", "difficulty": "Easy"}
+    },
+    {
+        "id": 27,
+        "week": 9,
+        "question": "Which of the following best exemplifies a complete EDA insight using the observation + magnitude + implication structure?",
+        "options": [
+            {"key": "A", "text": "'Revenue goes up and then comes down, which is interesting and worth noting.'"},
+            {"key": "B", "text": "'Revenue peaks in December at 2.4x the monthly average, so weight marketing budget toward Q4.'"},
+            {"key": "C", "text": "'There is a chart showing that revenue changed over the months of the year.'"},
+            {"key": "D", "text": "'The revenue line chart used ax.plot() with a red line and monthly x-axis labels.'"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "This insight includes observation (December peak), magnitude (2.4x monthly average), and implication (weight marketing budget toward Q4).",
+            "why_others_incorrect": {
+                "A": "Has observation but lacks magnitude and actionable implication.",
+                "C": "Describes a chart exists but no actual insight.",
+                "D": "Describes chart implementation details, not an analytical insight."
+            }
+        },
+        "metadata": {"category": "EDA Insights", "difficulty": "Easy"}
+    },
+    {
+        "id": 28,
+        "week": 9,
+        "question": "An analyst has produced twelve charts across a full EDA. When writing the final three-sentence summary, which criterion should guide which patterns to include?",
+        "options": [
+            {"key": "A", "text": "Include all twelve observations, because a longer summary is always more credible"},
+            {"key": "B", "text": "Include only patterns from the last chart produced, as it is the most recent view"},
+            {"key": "C", "text": "Include only the patterns that are easiest to explain, regardless of question relevance"},
+            {"key": "D", "text": "Prioritise patterns with the clearest magnitude and most direct relevance to the question"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "The three-sentence summary should prioritise patterns with the clearest magnitude and most direct relevance to the original question.",
+            "why_others_incorrect": {
+                "A": "Longer summaries are not always better; quality and relevance matter more.",
+                "B": "The most recent chart is not necessarily the most important.",
+                "C": "Ease of explanation is not a valid criterion; relevance to the question is."
+            }
+        },
+        "metadata": {"category": "EDA Insights", "difficulty": "Easy"}
+    },
+    {
+        "id": 29,
+        "week": 9,
+        "question": "After completing a full EDA, an analyst writes: 'There are patterns in the data.' Why is this an inadequate insight?",
+        "options": [
+            {"key": "A", "text": "It does not use a Matplotlib chart to visually support the written statement"},
+            {"key": "B", "text": "It gives no observation, no magnitude, and no implication, so no stakeholder can act"},
+            {"key": "C", "text": "It is too short – EDA summaries are required to be at least five sentences"},
+            {"key": "D", "text": "It lacks the correct Python syntax needed for communicating analytical findings clearly"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "'There are patterns in the data' lacks observation (what patterns?), magnitude (how significant?), and implication (what action?), making it useless for stakeholders.",
+            "why_others_incorrect": {
+                "A": "Insights do not require Matplotlib charts; they require substance.",
+                "C": "There is no minimum sentence requirement; quality matters over quantity.",
+                "D": "Insights are communicated in plain English, not Python syntax."
+            }
+        },
+        "metadata": {"category": "EDA Insights", "difficulty": "Easy"}
+    },
+    {
+        "id": 30,
+        "week": 9,
+        "question": "A heatmap produced by df.corr() shows a cell value of 0.95 between 'ad_spend' and 'revenue'. A marketing director concludes: 'Increasing ad spend will increase revenue.' What critical thinking error does this conclusion make?",
+        "options": [
+            {"key": "A", "text": "Correlation measures linear co-movement; it does not establish that ad spend causes revenue, as both could be driven by seasonal demand"},
+            {"key": "B", "text": "The conclusion is correct – a correlation above 0.9 is sufficient to claim causation in marketing contexts"},
+            {"key": "C", "text": "The correlation value of 0.95 is too high to be real and likely reflects a data cleaning error"},
+            {"key": "D", "text": "The error is in the chart type – a heatmap cannot be used to support business decisions"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "High correlation (0.95) does not prove causation; both variables could be driven by a third factor like seasonal demand.",
+            "why_others_incorrect": {
+                "B": "Correlation above 0.9 does not establish causation in any context.",
+                "C": "A correlation of 0.95 can be real; it doesn't necessarily indicate an error.",
+                "D": "Heatmaps are valid for visualizing correlations; the error is in the causal interpretation."
+            }
+        },
+        "metadata": {"category": "EDA Insights", "difficulty": "Medium"}
+    },
+    {
+        "id": 31,
+        "week": 9,
+        "question": "A student completes the EDA Reporter activity: univariate analysis, bivariate scatter plot, correlation heatmap, and IQR-based outlier identification – but submits the notebook without any written summary. What is missing, and why does it matter?",
+        "options": [
+            {"key": "A", "text": "The activity is complete – a written summary is optional if the charts speak for themselves"},
+            {"key": "B", "text": "The chart titles are missing – every Matplotlib chart must have a title to be valid"},
+            {"key": "C", "text": "The correlation matrix is missing – .corr() must also be printed out as a table"},
+            {"key": "D", "text": "The three-sentence summary is missing – without a verdict the EDA is not yet complete"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "The EDA is incomplete without a written summary that synthesizes findings and provides a clear verdict on the original question.",
+            "why_others_incorrect": {
+                "A": "A written summary is required; charts alone do not constitute a complete EDA.",
+                "B": "Chart titles are good practice but not the primary missing element.",
+                "C": "The correlation matrix was already done as a heatmap; a table is not required."
+            }
+        },
+        "metadata": {"category": "EDA Insights", "difficulty": "Easy"}
+    },
+    {
+        "id": 32,
+        "week": 13,
+        "question": "What is a relational database?",
+        "options": [
+            {"key": "A", "text": "A drawing tool for making posters"},
+            {"key": "B", "text": "A program that only plays videos"},
+            {"key": "C", "text": "A single big text document file"},
+            {"key": "D", "text": "A way to store data in linked tables"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "A relational database organizes data into linked tables, allowing for efficient storage and retrieval of related information.",
+            "why_others_incorrect": {
+                "A": "A drawing tool for making posters is not related to databases; it's graphic design software.",
+                "B": "A program that only plays videos is a media player, not a database system.",
+                "C": "A single big text document file is not a relational database; it lacks structure and relationships between data."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 33,
+        "week": 13,
+        "question": "Why is splitting data across linked tables better than one big sheet?",
+        "options": [
+            {"key": "A", "text": "It deletes all the data automatically"},
+            {"key": "B", "text": "It makes the screen colors brighter"},
+            {"key": "C", "text": "It reduces repeated data and stays organized"},
+            {"key": "D", "text": "It turns numbers into pictures fast"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "Splitting data across linked tables reduces redundancy (repeated data) and keeps the database organized and efficient.",
+            "why_others_incorrect": {
+                "A": "Databases do not delete data automatically; that would be destructive and undesirable.",
+                "B": "Screen colors are unrelated to database design or performance.",
+                "D": "Turning numbers into pictures is not a function of database normalization."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 34,
+        "week": 13,
+        "question": "What does the word relational mean in a database?",
+        "options": [
+            {"key": "A", "text": "Data can never be changed at all"},
+            {"key": "B", "text": "Data is sorted only by color shades"},
+            {"key": "C", "text": "Data is split across tables that connect"},
+            {"key": "D", "text": "Data is stored as one long sentence"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "In a relational database, data is distributed across multiple tables that are connected (related) through keys.",
+            "why_others_incorrect": {
+                "A": "Data in databases can be updated, inserted, or deleted; it's not immutable.",
+                "B": "Sorting by color shades has nothing to do with the relational model.",
+                "D": "Storing data as one long sentence would be unstructured and inefficient."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 35,
+        "week": 13,
+        "question": "In a table, what does a field represent?",
+        "options": [
+            {"key": "A", "text": "A random note left by a user"},
+            {"key": "B", "text": "One picture shown on the screen"},
+            {"key": "C", "text": "One type of data, like a column"},
+            {"key": "D", "text": "The whole table joined together"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "A field is a column in a table that represents a specific type of data (e.g., name, age, city).",
+            "why_others_incorrect": {
+                "A": "A random note is not a structured field; fields have defined data types.",
+                "B": "A field can store images, but that's not its general definition; it represents a category of data.",
+                "D": "A field is a single column, not the entire table."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 36,
+        "week": 13,
+        "question": "Which field should store NUMBER data in the students table?",
+        "options": [
+            {"key": "A", "text": "city"},
+            {"key": "B", "text": "name"},
+            {"key": "C", "text": "score"},
+            {"key": "D", "text": "student name"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "The 'score' field should store numeric data because scores are numerical values (e.g., 85, 92, 76).",
+            "why_others_incorrect": {
+                "A": "'city' should store text data (e.g., Cairo, London).",
+                "B": "'name' should store text data (e.g., Ahmed, Sara).",
+                "D": "'student name' should store text data, not numbers."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 37,
+        "week": 13,
+        "question": "If a students table contains 24 students, how many records does it have?",
+        "options": [
+            {"key": "A", "text": "12 records"},
+            {"key": "B", "text": "24 records"},
+            {"key": "C", "text": "48 records"},
+            {"key": "D", "text": "4 records"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "Each student is one record (row) in the table. With 24 students, there are 24 records.",
+            "why_others_incorrect": {
+                "A": "12 records would mean only half the students are recorded.",
+                "C": "48 records would be double the number of students.",
+                "D": "4 records would mean only 4 students are recorded."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 38,
+        "week": 13,
+        "question": "What does a primary key do?",
+        "options": [
+            {"key": "A", "text": "Counts how many tables exist"},
+            {"key": "B", "text": "Gives each record a unique mark"},
+            {"key": "C", "text": "Makes the table text turn bold"},
+            {"key": "D", "text": "Stores a copy of every record"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "A primary key uniquely identifies each record in a table, ensuring no two rows have the same value.",
+            "why_others_incorrect": {
+                "A": "Counting tables is not the function of a primary key.",
+                "C": "Text formatting is unrelated to database keys.",
+                "D": "Storing copies of records would cause redundancy, which primary keys help prevent."
+            }
+        },
+        "metadata": {"category": "Database Keys", "difficulty": "Easy"}
+    },
+    {
+        "id": 39,
+        "week": 13,
+        "question": "What is a foreign key?",
+        "options": [
+            {"key": "A", "text": "A field that hides all the data"},
+            {"key": "B", "text": "A field that holds only pictures"},
+            {"key": "C", "text": "A field that points to another table"},
+            {"key": "D", "text": "A key that locks the whole file"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "A foreign key is a field in one table that refers to the primary key of another table, creating a relationship between tables.",
+            "why_others_incorrect": {
+                "A": "Foreign keys do not hide data; they establish relationships.",
+                "B": "Foreign keys can hold various data types, not just pictures.",
+                "D": "Foreign keys do not lock files; they are for data linking."
+            }
+        },
+        "metadata": {"category": "Database Keys", "difficulty": "Easy"}
+    },
+    {
+        "id": 40,
+        "week": 13,
+        "question": "What does an ERD show?",
+        "options": [
+            {"key": "A", "text": "A list of website addresses"},
+            {"key": "B", "text": "Only the colors of each table"},
+            {"key": "C", "text": "Tables and the links between them"},
+            {"key": "D", "text": "The speed of the computer chip"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "An Entity-Relationship Diagram (ERD) visually represents tables (entities) and the relationships (links) between them.",
+            "why_others_incorrect": {
+                "A": "Website addresses are not shown in ERDs.",
+                "B": "ERDs show structure, not colors.",
+                "D": "Computer chip speed is hardware-related, not database design."
+            }
+        },
+        "metadata": {"category": "Database Design", "difficulty": "Easy"}
+    },
+    {
+        "id": 41,
+        "week": 13,
+        "question": "What tag marks the primary key in an ERD?",
+        "options": [
+            {"key": "A", "text": "AB next to that column"},
+            {"key": "B", "text": "GO next to that column"},
+            {"key": "C", "text": "ML next to that column"},
+            {"key": "D", "text": "PK next to that column"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "In ERDs, 'PK' stands for Primary Key and is placed next to the column that serves as the unique identifier.",
+            "why_others_incorrect": {
+                "A": "AB is not a standard tag for primary keys.",
+                "B": "GO is not a standard tag for primary keys.",
+                "C": "ML is not a standard tag for primary keys."
+            }
+        },
+        "metadata": {"category": "Database Design", "difficulty": "Easy"}
+    },
+    {
+        "id": 42,
+        "week": 13,
+        "question": "What tag marks a foreign key in an ERD?",
+        "options": [
+            {"key": "A", "text": "FK next to that column"},
+            {"key": "B", "text": "PP next to that column"},
+            {"key": "C", "text": "Qn next to that column"},
+            {"key": "D", "text": "TT next to that column"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "In ERDs, 'FK' stands for Foreign Key and is placed next to the column that references another table's primary key.",
+            "why_others_incorrect": {
+                "B": "PP is not a standard tag for foreign keys.",
+                "C": "Qn is not a standard tag for foreign keys.",
+                "D": "TT is not a standard tag for foreign keys."
+            }
+        },
+        "metadata": {"category": "Database Design", "difficulty": "Easy"}
+    },
+    {
+        "id": 43,
+        "week": 13,
+        "question": "What does the crow's foot symbol show on a line?",
+        "options": [
+            {"key": "A", "text": "The color chosen for the box"},
+            {"key": "B", "text": "The many side of a relationship"},
+            {"key": "C", "text": "The number of words in a row"},
+            {"key": "D", "text": "The place to delete the table"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "In ERD notation, the crow's foot symbol represents the 'many' side of a relationship (e.g., one-to-many or many-to-many).",
+            "why_others_incorrect": {
+                "A": "Colors are not represented by crow's foot symbols.",
+                "C": "Word count is not shown in ERD relationships.",
+                "D": "Deleting tables is not indicated by crow's foot symbols."
+            }
+        },
+        "metadata": {"category": "Database Design", "difficulty": "Easy"}
+    },
+    {
+        "id": 44,
+        "week": 13,
+        "question": "What is SQL used for?",
+        "options": [
+            {"key": "A", "text": "Asking a database for data"},
+            {"key": "B", "text": "Charging a phone much faster"},
+            {"key": "C", "text": "Drawing cartoons on a tablet"},
+            {"key": "D", "text": "Printing photos on thick paper"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "SQL (Structured Query Language) is used to communicate with databases, primarily to query and retrieve data.",
+            "why_others_incorrect": {
+                "B": "Charging phones is hardware-related, not SQL.",
+                "C": "Drawing cartoons is graphic design, not database querying.",
+                "D": "Printing photos is unrelated to SQL."
+            }
+        },
+        "metadata": {"category": "SQL Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 45,
+        "week": 13,
+        "question": "What does the SELECT statement do?",
+        "options": [
+            {"key": "A", "text": "Deletes the whole database"},
+            {"key": "B", "text": "Locks the table from edits"},
+            {"key": "C", "text": "Renames the computer drive"},
+            {"key": "D", "text": "Shows data from a table"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "The SELECT statement is used to retrieve and display data from one or more tables in a database.",
+            "why_others_incorrect": {
+                "A": "Deleting a database is done with the DROP DATABASE statement, not SELECT.",
+                "B": "Locking tables is done with LOCK TABLES, not SELECT.",
+                "C": "Renaming drives is an operating system function, not SQL."
+            }
+        },
+        "metadata": {"category": "SQL Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 46,
+        "week": 13,
+        "question": "In SQL, what does the star symbol (*) mean?",
+        "options": [
+            {"key": "A", "text": "All the columns in the table"},
+            {"key": "B", "text": "A single empty blank cell"},
+            {"key": "C", "text": "Only the first row of data"},
+            {"key": "D", "text": "The last table that was made"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "In SQL, the asterisk (*) is a wildcard that means 'all columns' in the table.",
+            "why_others_incorrect": {
+                "B": "* does not represent an empty cell; it represents all columns.",
+                "C": "* does not limit to the first row; it selects all rows and columns.",
+                "D": "* does not refer to the last table; it's used within a SELECT statement."
+            }
+        },
+        "metadata": {"category": "SQL Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 47,
+        "week": 13,
+        "question": "When filtering by text, how is the text written?",
+        "options": [
+            {"key": "A", "text": "Inside curly bracket signs"},
+            {"key": "B", "text": "Inside quotation marks"},
+            {"key": "C", "text": "Inside square brackets"},
+            {"key": "D", "text": "Inside two equal symbols"}
+        ],
+        "correct_answer": "B",
+        "explanation": {
+            "why_correct": "In SQL, text values must be enclosed in single quotation marks (') or double quotation marks (\") in WHERE conditions.",
+            "why_others_incorrect": {
+                "A": "Curly brackets {} are not used for text in SQL.",
+                "C": "Square brackets [] are used in some databases for column names, not text values.",
+                "D": "Equal symbols (==) are not used for text; a single equals sign (=) is used for comparison."
+            }
+        },
+        "metadata": {"category": "SQL Filtering", "difficulty": "Easy"}
+    },
+    {
+        "id": 48,
+        "week": 13,
+        "question": "How is a number written in a WHERE condition?",
+        "options": [
+            {"key": "A", "text": "Inside a pair of brackets"},
+            {"key": "B", "text": "Inside double quotation marks"},
+            {"key": "C", "text": "With a hash sign before it"},
+            {"key": "D", "text": "Without any quotation marks"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "In SQL, numeric values are written directly without quotation marks (e.g., WHERE age > 18).",
+            "why_others_incorrect": {
+                "A": "Brackets are not used for numbers in SQL.",
+                "B": "Quotation marks would treat the number as text, which is incorrect for numeric comparisons.",
+                "C": "Hash signs (#) are not used for numbers in SQL."
+            }
+        },
+        "metadata": {"category": "SQL Filtering", "difficulty": "Easy"}
+    },
+    {
+        "id": 49,
+        "week": 13,
+        "question": "What does AND do between two conditions?",
+        "options": [
+            {"key": "A", "text": "Both conditions must be true"},
+            {"key": "B", "text": "It removes both of the rules"},
+            {"key": "C", "text": "It sorts the rows from A to Z"},
+            {"key": "D", "text": "Only one condition must be true"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "The AND operator combines two conditions and returns rows only when both conditions are true.",
+            "why_others_incorrect": {
+                "B": "AND does not remove rules; it adds a condition that must be met.",
+                "C": "Sorting is done with ORDER BY, not AND.",
+                "D": "Only one condition being true is the behavior of OR, not AND."
+            }
+        },
+        "metadata": {"category": "SQL Filtering", "difficulty": "Easy"}
+    },
+    {
+        "id": 50,
+        "week": 13,
+        "question": "What does ORDER BY do?",
+        "options": [
+            {"key": "A", "text": "Adds two columns together fast"},
+            {"key": "B", "text": "Changes the table name to red"},
+            {"key": "C", "text": "Hides the result from the user"},
+            {"key": "D", "text": "Sorts the result by a column"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "ORDER BY is used to sort query results by one or more columns in ascending or descending order.",
+            "why_others_incorrect": {
+                "A": "Adding columns is done with arithmetic operations, not ORDER BY.",
+                "B": "Changing table names is done with ALTER or RENAME, not ORDER BY.",
+                "C": "Hiding results is not a function of ORDER BY."
+            }
+        },
+        "metadata": {"category": "SQL Sorting", "difficulty": "Easy"}
+    },
+    {
+        "id": 51,
+        "week": 13,
+        "question": "What does DESC mean in ORDER BY?",
+        "options": [
+            {"key": "A", "text": "From the highest to the lowest"},
+            {"key": "B", "text": "From the lowest to the highest"},
+            {"key": "C", "text": "Remove the column completely"},
+            {"key": "D", "text": "Repeat the first row up top"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "DESC stands for 'descending' and sorts results from highest to lowest (e.g., 100 to 1, Z to A).",
+            "why_others_incorrect": {
+                "B": "From lowest to highest is ASC (ascending), not DESC.",
+                "C": "Removing columns is done with DROP, not DESC.",
+                "D": "Repeating rows is not a function of ORDER BY."
+            }
+        },
+        "metadata": {"category": "SQL Sorting", "difficulty": "Easy"}
+    },
+    {
+        "id": 52,
+        "week": 13,
+        "question": "What does LIMIT do in a query?",
+        "options": [
+            {"key": "A", "text": "Adds extra rows to the result"},
+            {"key": "B", "text": "Deletes the rows you do not want"},
+            {"key": "C", "text": "Returns only a set number of rows"},
+            {"key": "D", "text": "Turns the rows into one column"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "LIMIT restricts the number of rows returned by a query, showing only a specified count.",
+            "why_others_incorrect": {
+                "A": "LIMIT reduces rows, it does not add them.",
+                "B": "Deleting rows is done with DELETE, not LIMIT.",
+                "D": "Turning rows into one column is not a function of LIMIT."
+            }
+        },
+        "metadata": {"category": "SQL Limiting", "difficulty": "Easy"}
+    },
+    {
+        "id": 53,
+        "week": 13,
+        "question": "A relational database stores data mostly in what?",
+        "options": [
+            {"key": "A", "text": "Linked tables"},
+            {"key": "B", "text": "Short videos"},
+            {"key": "C", "text": "Single photos"},
+            {"key": "D", "text": "Sound clips"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "Relational databases store data in tables that are linked (related) to each other through keys.",
+            "why_others_incorrect": {
+                "B": "Short videos are not the primary storage format in relational databases.",
+                "C": "Single photos may be stored as BLOBs but are not the main structure.",
+                "D": "Sound clips are not the main storage format in relational databases."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 54,
+        "week": 13,
+        "question": "Storing each fact only once helps a database avoid what?",
+        "options": [
+            {"key": "A", "text": "Bright colors"},
+            {"key": "B", "text": "Fast typing"},
+            {"key": "C", "text": "Loud sounds"},
+            {"key": "D", "text": "Repeated data"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "Storing each fact only once reduces data redundancy (repeated data), which improves efficiency and consistency.",
+            "why_others_incorrect": {
+                "A": "Bright colors are unrelated to database design.",
+                "B": "Fast typing is not a database concern.",
+                "C": "Loud sounds are unrelated to data storage."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 55,
+        "week": 13,
+        "question": "One row in a table is called a what?",
+        "options": [
+            {"key": "A", "text": "Button"},
+            {"key": "B", "text": "Folder"},
+            {"key": "C", "text": "Poster"},
+            {"key": "D", "text": "Record"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "In databases, a row is called a 'record' and represents a single entry or instance in the table.",
+            "why_others_incorrect": {
+                "A": "Button is a UI element, not a database row.",
+                "B": "Folder is a file system concept, not a database row.",
+                "C": "Poster is not a database term."
+            }
+        },
+        "metadata": {"category": "Database Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 56,
+        "week": 13,
+        "question": "The unique mark for each record is the what?",
+        "options": [
+            {"key": "A", "text": "Color code"},
+            {"key": "B", "text": "Empty cell"},
+            {"key": "C", "text": "Photo file"},
+            {"key": "D", "text": "Primary key"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "The primary key is a unique identifier for each record in a table, ensuring no duplicate rows.",
+            "why_others_incorrect": {
+                "A": "Color codes are not used as unique identifiers in databases.",
+                "B": "An empty cell has no value and cannot be a unique mark.",
+                "C": "Photo files are not unique identifiers for records."
+            }
+        },
+        "metadata": {"category": "Database Keys", "difficulty": "Easy"}
+    },
+    {
+        "id": 57,
+        "week": 13,
+        "question": "A field that points to another table is a what?",
+        "options": [
+            {"key": "A", "text": "Color code"},
+            {"key": "B", "text": "Empty cell"},
+            {"key": "C", "text": "Foreign key"},
+            {"key": "D", "text": "Primary key"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "A foreign key is a field in one table that references the primary key of another table, creating a relationship.",
+            "why_others_incorrect": {
+                "A": "Color codes are not used to reference other tables.",
+                "B": "An empty cell has no value and cannot point to another table.",
+                "D": "A primary key uniquely identifies records in its own table, not another table."
+            }
+        },
+        "metadata": {"category": "Database Keys", "difficulty": "Easy"}
+    },
+    {
+        "id": 58,
+        "week": 13,
+        "question": "In an ERD, each table is drawn as a what?",
+        "options": [
+            {"key": "A", "text": "Box"},
+            {"key": "B", "text": "Ramp"},
+            {"key": "C", "text": "Song"},
+            {"key": "D", "text": "Star"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "In Entity-Relationship Diagrams (ERDs), tables (entities) are represented as rectangles (boxes).",
+            "why_others_incorrect": {
+                "B": "Ramps are not used to represent tables in ERDs.",
+                "C": "Songs are not used in ERD notation.",
+                "D": "Stars are not used to represent tables in ERDs."
+            }
+        },
+        "metadata": {"category": "Database Design", "difficulty": "Easy"}
+    },
+    {
+        "id": 59,
+        "week": 13,
+        "question": "The language used to ask a database for data is the what?",
+        "options": [
+            {"key": "A", "text": "Jpg"},
+            {"key": "B", "text": "Mp3"},
+            {"key": "C", "text": "SQL"},
+            {"key": "D", "text": "HTML"}
+        ],
+        "correct_answer": "C",
+        "explanation": {
+            "why_correct": "SQL (Structured Query Language) is the standard language used to query and manage data in relational databases.",
+            "why_others_incorrect": {
+                "A": "Jpg is an image file format, not a database language.",
+                "B": "Mp3 is an audio file format, not a database language.",
+                "D": "HTML is a markup language for web pages, not for querying databases."
+            }
+        },
+        "metadata": {"category": "SQL Basics", "difficulty": "Easy"}
+    },
+    {
+        "id": 60,
+        "week": 13,
+        "question": "Which SQL word filters rows by a condition?",
+        "options": [
+            {"key": "A", "text": "MERGE"},
+            {"key": "B", "text": "PAINT"},
+            {"key": "C", "text": "SOUND"},
+            {"key": "D", "text": "WHERE"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "The WHERE clause is used in SQL to filter rows based on a specified condition.",
+            "why_others_incorrect": {
+                "A": "MERGE is used to combine data from multiple tables, not for filtering.",
+                "B": "PAINT is not an SQL keyword.",
+                "C": "SOUND is not an SQL keyword."
+            }
+        },
+        "metadata": {"category": "SQL Filtering", "difficulty": "Easy"}
+    },
+    {
+        "id": 61,
+        "week": 13,
+        "question": "Text in a WHERE condition is placed inside what?",
+        "options": [
+            {"key": "A", "text": "Arrows"},
+            {"key": "B", "text": "Hashes"},
+            {"key": "C", "text": "Photos"},
+            {"key": "D", "text": "Quotes"}
+        ],
+        "correct_answer": "D",
+        "explanation": {
+            "why_correct": "In SQL, text values in a WHERE condition must be enclosed in quotation marks (single or double).",
+            "why_others_incorrect": {
+                "A": "Arrows (< >) are not used to enclose text in SQL.",
+                "B": "Hashes (#) are not used to enclose text in SQL.",
+                "C": "Photos are not used to enclose text in SQL."
+            }
+        },
+        "metadata": {"category": "SQL Filtering", "difficulty": "Easy"}
+    },
+    {
+        "id": 62,
+        "week": 13,
+        "question": "Which SQL word keeps only a set number of rows?",
+        "options": [
+            {"key": "A", "text": "LIMIT"},
+            {"key": "B", "text": "PAINT"},
+            {"key": "C", "text": "SOUND"},
+            {"key": "D", "text": "VIDEO"}
+        ],
+        "correct_answer": "A",
+        "explanation": {
+            "why_correct": "The LIMIT clause restricts the number of rows returned by a query to a specified count.",
+            "why_others_incorrect": {
+                "B": "PAINT is not an SQL keyword.",
+                "C": "SOUND is not an SQL keyword.",
+                "D": "VIDEO is not an SQL keyword."
+            }
+        },
+        "metadata": {"category": "SQL Limiting", "difficulty": "Easy"}
+    }
+];
+
+        // ============================================================
+        //  MAIN APPLICATION LOGIC
+        // ============================================================
+        
+        let globalQuestions = [];
+        let currentExamQuestions = [];
+        let bookmarkedQuestions = new Set();
+        let examTimerInterval = null;
+        let examTimeLeft = 20 * 60;
+        let selectedWeeks = new Set();
+
+        // ============================================================
+        //  UTILITY FUNCTIONS
+        // ============================================================
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.toString()
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const btn = document.getElementById("dark-mode-btn");
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                btn.textContent = "🌙";
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                btn.textContent = "☀️";
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function shuffleArray(array) {
+            return [...array].sort(() => 0.5 - Math.random());
+        }
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // تطبيق الثيم
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                const btn = document.getElementById("dark-mode-btn");
+                if (btn) btn.textContent = "☀️";
+            } else {
+                document.documentElement.classList.remove('dark');
+                const btn = document.getElementById("dark-mode-btn");
+                if (btn) btn.textContent = "🌙";
+            }
+            
+            // تحميل البيانات
+            globalQuestions = questionsData;
+            
+            // عرض الملخصات
+            renderWeeklySummaries();
+            
+            // تهيئة الفلاتر
+            populateFilters();
+            populateWeekSelection();
+            renderBankQuestions('all', 'all');
+        });
+
+        // ============================================================
+        //  RENDER FUNCTIONS
+        // ============================================================
+
+        function renderWeeklySummaries() {
+            const container = document.getElementById("summaries-container");
+            if (!container) return;
+            container.innerHTML = "";
+            weeklySummaries.forEach(week => {
+                const card = document.createElement("div");
+                card.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition-all border-r-4 border-r-blue-600";
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-base md:text-lg">${week.title}</h3>
+                            <span class="text-xs font-semibold bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full">${week.drive_link === '#' ? '📝 قيد التجهيز' : 'جاهز 📥'}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">${week.description}</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-gray-100 flex justify-end">
+                        ${week.drive_link === '#' ? 
+                            `<span class="text-xs text-gray-400">⏳ سيتم إضافة الرابط قريباً</span>` :
+                            `<a href="${week.drive_link}" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all shadow-sm">
+                                فتح في Google Drive 📁
+                            </a>`
+                        }
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        //  FILTERS
+        // ============================================================
+
+        function populateFilters() {
+            // Category Filter
+            const categoryFilter = document.getElementById("category-filter");
+            if (!categoryFilter) return;
+            
+            const oldCategoryOptions = categoryFilter.querySelectorAll('option:not([value="all"])');
+            oldCategoryOptions.forEach(opt => opt.remove());
+            
+            const categories = [...new Set(globalQuestions.map(q => q.metadata?.category).filter(Boolean))];
+            categories.forEach(cat => {
+                const opt = document.createElement("option");
+                opt.value = cat; 
+                opt.textContent = cat;
+                categoryFilter.appendChild(opt);
+            });
+
+            // Week Filter
+            const weekFilter = document.getElementById("week-filter");
+            if (!weekFilter) return;
+            
+            const oldWeekOptions = weekFilter.querySelectorAll('option:not([value="all"])');
+            oldWeekOptions.forEach(opt => opt.remove());
+            
+            const weeks = [...new Set(globalQuestions.map(q => q.week).filter(w => w !== undefined && w !== null))];
+            weeks.sort((a, b) => a - b);
+            weeks.forEach(week => {
+                const opt = document.createElement("option");
+                opt.value = week;
+                opt.textContent = `الأسبوع ${week}`;
+                weekFilter.appendChild(opt);
+            });
+        }
+
+        function filterBankQuestions() {
+            const category = document.getElementById("category-filter")?.value || 'all';
+            const week = document.getElementById("week-filter")?.value || 'all';
+            renderBankQuestions(category, week);
+        }
+
+        function renderBankQuestions(category, week) {
+            const container = document.getElementById("bank-questions-container");
+            if (!container) return;
+            container.innerHTML = "";
+            
+            let filtered = globalQuestions;
+            
+            if (category !== 'all') {
+                filtered = filtered.filter(q => q.metadata?.category === category);
+            }
+            
+            if (week !== 'all') {
+                filtered = filtered.filter(q => q.week == week);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-2xl border border-gray-100">
+                        <div class="text-4xl mb-3">🔍</div>
+                        <p class="text-gray-500">لا توجد أسئلة تطابق معايير التصفية المحددة</p>
+                        <button onclick="document.getElementById('category-filter').value='all';document.getElementById('week-filter').value='all';filterBankQuestions();" class="mt-3 text-sm text-blue-600 hover:underline">إعادة تعيين الفلتر</button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(q => {
+                const card = document.createElement("div");
+                card.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4";
+                let optionsHtml = q.options.map(opt => `
+                    <div class="flex items-center gap-3 p-3 rounded-xl border border-gray-100 bg-gray-50/50">
+                        <span class="w-7 h-7 flex items-center justify-center rounded-full bg-blue-50 text-blue-700 font-bold text-xs">${opt.key}</span>
+                        <span class="text-sm font-medium">${escapeHtml(opt.text)}</span>
+                    </div>
+                `).join('');
+
+                let incorrectAnalysisHtml = "";
+                if (q.explanation.why_others_incorrect) {
+                    for (const [key, text] of Object.entries(q.explanation.why_others_incorrect)) {
+                        incorrectAnalysisHtml += `<li class="text-sm text-gray-600"><strong class="text-red-500">(${key}):</strong> ${escapeHtml(text)}</li>`;
+                    }
+                }
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">${q.metadata?.category || 'عام'}</span>
+                        <div class="flex gap-2">
+                            ${q.week ? `<span class="text-xs font-medium bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full">📅 الأسبوع ${q.week}</span>` : ''}
+                            <span class="text-xs font-medium text-gray-400">#${q.id}</span>
+                        </div>
+                    </div>
+                    <h4 class="text-base font-bold leading-relaxed">${escapeHtml(q.question)}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">${optionsHtml}</div>
+                    <div class="pt-2">
+                        <button onclick="toggleExplanation(${q.id})" class="text-xs font-bold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-xl transition-all cursor-pointer">👁️ إظهار التحليل وتفنيد الخيارات</button>
+                    </div>
+                    <div id="exp-${q.id}" class="hidden p-4 rounded-xl bg-slate-50 border-r-4 border-indigo-600 space-y-3 mt-2">
+                        <div>
+                            <h5 class="text-sm font-bold text-emerald-700">✅ سبب صحة الإجابة (${q.correct_answer}):</h5>
+                            <p class="text-sm mt-0.5">${escapeHtml(q.explanation.why_correct)}</p>
+                        </div>
+                        ${incorrectAnalysisHtml ? `<div class="pt-2 border-t border-gray-200"><h5 class="text-sm font-bold text-amber-700">❌ تفنيد الباقي:</h5><ul class="space-y-1 list-disc list-inside">${incorrectAnalysisHtml}</ul></div>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleExplanation(id) { 
+            const el = document.getElementById(`exp-${id}`);
+            if (el) el.classList.toggle("hidden"); 
+        }
+
+        // ============================================================
+        //  VIEW SWITCHING
+        // ============================================================
+
+        function switchView(view) {
+            const views = { 
+                summaries: document.getElementById("summaries-view"), 
+                bank: document.getElementById("bank-view"), 
+                exam: document.getElementById("exam-view") 
+            };
+            const btns = { 
+                summaries: document.getElementById("nav-summaries-btn"), 
+                bank: document.getElementById("nav-bank-btn"), 
+                exam: document.getElementById("nav-exam-btn") 
+            };
+
+            Object.keys(views).forEach(k => {
+                if (views[k]) views[k].classList.add("hidden");
+            });
+            Object.keys(btns).forEach(k => {
+                if (btns[k]) btns[k].className = "px-4 py-2 rounded-lg font-medium text-sm transition-all text-white hover:bg-blue-800/50";
+            });
+
+            if (views[view]) views[view].classList.remove("hidden");
+            if (btns[view]) btns[view].className = "px-4 py-2 rounded-lg font-medium text-sm transition-all bg-white text-blue-700 shadow-md";
+
+            if (view === 'bank') filterBankQuestions();
+        }
+
+        // ============================================================
+        //  WEEK SELECTION
+        // ============================================================
+
+        function populateWeekSelection() {
+            const container = document.getElementById('week-selection-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const weeks = [...new Set(globalQuestions.map(q => q.week).filter(w => w !== undefined && w !== null))];
+            weeks.sort((a, b) => a - b);
+            
+            if (weeks.length === 0) {
+                container.innerHTML = '<span class="text-sm text-gray-400">لا توجد أسابيع متوفرة</span>';
+                return;
+            }
+            
+            const allDiv = document.createElement('div');
+            allDiv.className = 'flex items-center gap-2';
+            allDiv.innerHTML = `
+                <input type="checkbox" id="week-all" checked onchange="toggleAllWeeks(this.checked)" class="w-4 h-4 text-blue-600 rounded">
+                <label for="week-all" class="text-sm font-semibold text-blue-600">📅 كل الأسابيع</label>
+            `;
+            container.appendChild(allDiv);
+            
+            weeks.forEach(week => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center gap-2';
+                div.innerHTML = `
+                    <input type="checkbox" id="week-${week}" checked onchange="updateWeekSelection()" class="week-checkbox w-4 h-4 text-blue-600 rounded" value="${week}">
+                    <label for="week-${week}" class="text-sm">الأسبوع ${week}</label>
+                `;
+                container.appendChild(div);
+            });
+            
+            updateWeekSelection();
+        }
+
+        function toggleAllWeeks(checked) {
+            const checkboxes = document.querySelectorAll('.week-checkbox');
+            checkboxes.forEach(cb => cb.checked = checked);
+            updateWeekSelection();
+        }
+
+        function selectAllWeeks() {
+            const allCheckbox = document.getElementById('week-all');
+            if (allCheckbox) allCheckbox.checked = true;
+            toggleAllWeeks(true);
+        }
+
+        function deselectAllWeeks() {
+            const allCheckbox = document.getElementById('week-all');
+            if (allCheckbox) allCheckbox.checked = false;
+            toggleAllWeeks(false);
+        }
+
+        function updateWeekSelection() {
+            selectedWeeks.clear();
+            const checkboxes = document.querySelectorAll('.week-checkbox:checked');
+            checkboxes.forEach(cb => {
+                selectedWeeks.add(parseInt(cb.value));
+            });
+            
+            const allCheckbox = document.getElementById('week-all');
+            const allWeekCheckboxes = document.querySelectorAll('.week-checkbox');
+            const allChecked = allWeekCheckboxes.length > 0 && 
+                               allWeekCheckboxes.length === document.querySelectorAll('.week-checkbox:checked').length;
+            if (allCheckbox) allCheckbox.checked = allChecked;
+        }
+
+        // ============================================================
+        //  EXAM FUNCTIONS
+        // ============================================================
+
+        function startExam() {
+            if (selectedWeeks.size === 0) {
+                alert('⚠️ من فضلك اختر أسبوعاً واحداً على الأقل للاختبار!');
+                return;
+            }
+            
+            document.getElementById("exam-start-card").classList.add("hidden");
+            document.getElementById("exam-result-card").classList.add("hidden");
+            document.getElementById("exam-active-card").classList.remove("hidden");
+
+            bookmarkedQuestions.clear();
+            clearInterval(examTimerInterval);
+
+            let availableQuestions = globalQuestions.filter(q => {
+                if (!q.week) return true;
+                return selectedWeeks.has(q.week);
+            });
+            
+            if (availableQuestions.length < 15) {
+                alert(`⚠️ عدد الأسئلة المتوفرة (${availableQuestions.length}) أقل من 15 سؤالاً. سيتم عرض ما هو متاح.`);
+            }
+            
+            const questionCount = Math.min(15, availableQuestions.length);
+            currentExamQuestions = shuffleArray(availableQuestions).slice(0, questionCount);
+            
+            document.getElementById("exam-progress-text").textContent = `السؤال 1 من ${currentExamQuestions.length}`;
+            
+            const useTimer = document.querySelector('input[name="timer-toggle"]:checked').value === 'yes';
+            const timerDisplay = document.getElementById("exam-timer-display");
+            
+            if (useTimer) {
+                examTimeLeft = 20 * 60;
+                timerDisplay.classList.remove("hidden");
+                startExamTimer();
+            } else {
+                timerDisplay.classList.add("hidden");
+            }
+
+            renderExamQuestions();
+            renderExamNavigationMap();
+            updateExamProgress(0);
+        }
+
+        function startExamTimer() {
+            const timerDisplay = document.getElementById("exam-timer-display");
+            examTimerInterval = setInterval(() => {
+                examTimeLeft--;
+                if (examTimeLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    alert("⏱️ انتهى وقت الاختبار! سيتم تسليم إجاباتك الحالية تلقائياً.");
+                    submitExam();
+                    return;
+                }
+                const minutes = Math.floor(examTimeLeft / 60);
+                const seconds = examTimeLeft % 60;
+                timerDisplay.textContent = `⏳ الوقت المتبقي: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            }, 1000);
+        }
+
+        function renderExamNavigationMap() {
+            const mapContainer = document.getElementById("exam-navigation-map");
+            mapContainer.innerHTML = "";
+            currentExamQuestions.forEach((_, index) => {
+                const btn = document.createElement("button");
+                btn.id = `map-btn-${index}`;
+                btn.onclick = () => { 
+                    const el = document.getElementById(`exam-q-box-${index}`);
+                    if (el) window.scrollTo({ top: el.offsetTop - 150, behavior: 'smooth' });
+                };
+                btn.className = "w-8 h-8 rounded-lg font-bold text-xs border border-gray-300 bg-gray-50 text-gray-700 transition-all cursor-pointer";
+                btn.textContent = index + 1;
+                mapContainer.appendChild(btn);
+            });
+        }
+
+        function toggleBookmark(index) {
+            const mapBtn = document.getElementById(`map-btn-${index}`);
+            const bmkBtn = document.getElementById(`bmk-action-btn-${index}`);
+            
+            if (bookmarkedQuestions.has(index)) {
+                bookmarkedQuestions.delete(index);
+                if (bmkBtn) {
+                    bmkBtn.textContent = "🔖 تمييز للمراجعة اللاحقة";
+                    bmkBtn.className = "text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200";
+                }
+                const hasAnswered = document.querySelector(`input[name="exam-q-${index}"]:checked`);
+                mapBtn.className = hasAnswered ? "w-8 h-8 rounded-lg font-bold text-xs bg-blue-600 text-white" : "w-8 h-8 rounded-lg font-bold text-xs border bg-gray-50 text-gray-700";
+            } else {
+                bookmarkedQuestions.add(index);
+                if (bmkBtn) {
+                    bmkBtn.textContent = "⭐ معلّم ومؤجل للمراجعة";
+                    bmkBtn.className = "text-xs font-semibold text-white bg-yellow-500 px-3 py-1.5 rounded-lg shadow-sm";
+                }
+                mapBtn.className = "w-8 h-8 rounded-lg font-bold text-xs bg-yellow-400 text-slate-900 font-extrabold animate-bounce";
+            }
+        }
+
+        function renderExamQuestions() {
+            const container = document.getElementById("exam-questions-container");
+            container.innerHTML = "";
+            currentExamQuestions.forEach((q, index) => {
+                const card = document.createElement("div");
+                card.id = `exam-q-box-${index}`;
+                card.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4 relative";
+                
+                let optionsHtml = q.options.map(opt => `
+                    <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:bg-blue-50/50 cursor-pointer transition-all">
+                        <input type="radio" name="exam-q-${index}" value="${opt.key}" onchange="trackProgress(${index})" class="w-4 h-4 text-blue-600">
+                        <span class="w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 font-bold text-xs">${opt.key}</span>
+                        <span class="text-sm font-medium">${escapeHtml(opt.text)}</span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400 bg-gray-100 px-2.5 py-1 rounded-md">السؤال ${index + 1}</span>
+                        ${q.week ? `<span class="text-xs font-medium bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-md">📅 الأسبوع ${q.week}</span>` : ''}
+                        <button id="bmk-action-btn-${index}" onclick="toggleBookmark(${index})" class="text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200 transition-all cursor-pointer">
+                            🔖 تمييز للمراجعة اللاحقة
+                        </button>
+                    </div>
+                    <h4 class="text-base font-bold">${escapeHtml(q.question)}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">${optionsHtml}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function trackProgress(qIndex) {
+            if (!bookmarkedQuestions.has(qIndex)) {
+                const mapBtn = document.getElementById(`map-btn-${qIndex}`);
+                if (mapBtn) mapBtn.className = "w-8 h-8 rounded-lg font-bold text-xs bg-blue-600 text-white transition-all";
+            }
+            let answered = 0;
+            currentExamQuestions.forEach((_, i) => { 
+                if (document.querySelector(`input[name="exam-q-${i}"]:checked`)) answered++; 
+            });
+            updateExamProgress(answered);
+        }
+
+        function updateExamProgress(count) {
+            const total = currentExamQuestions.length;
+            document.getElementById("exam-progress-text").textContent = `تم حل ${count} من أصل ${total} سؤال`;
+            document.getElementById("exam-progress-bar").style.width = `${(count / total) * 100}%`;
+        }
+
+        function submitExam() {
+            clearInterval(examTimerInterval);
+            let score = 0;
+            const reviewContainer = document.getElementById("exam-review-container");
+            reviewContainer.innerHTML = "";
+
+            let categoryStats = {};
+            const totalQuestions = currentExamQuestions.length;
+
+            currentExamQuestions.forEach((q, index) => {
+                const cat = q.metadata?.category || 'عام';
+                if (!categoryStats[cat]) categoryStats[cat] = { total: 0, wrong: 0 };
+                categoryStats[cat].total++;
+
+                const selected = document.querySelector(`input[name="exam-q-${index}"]:checked`);
+                const userAns = selected ? selected.value : null;
+                const isCorrect = userAns === q.correct_answer;
+
+                if (isCorrect) {
+                    score++;
+                } else {
+                    categoryStats[cat].wrong++;
+                }
+
+                const revCard = document.createElement("div");
+                revCard.className = `p-6 rounded-2xl border bg-white space-y-4 ${isCorrect ? 'border-emerald-200 bg-emerald-50/10' : 'border-red-200 bg-red-50/10'}`;
+
+                let optionsHtml = q.options.map(opt => {
+                    let optStyle = "border-gray-100 bg-gray-50/40 text-gray-700";
+                    let badge = "";
+                    if (opt.key === q.correct_answer) { 
+                        optStyle = "border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold"; 
+                        badge = " <span class='text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-md'>الإجابة الصحيحة</span>"; 
+                    }
+                    else if (opt.key === userAns) { 
+                        optStyle = "border-red-300 bg-red-50 text-red-900 font-semibold"; 
+                        badge = " <span class='text-xs bg-red-600 text-white px-2 py-0.5 rounded-md'>إجابتك</span>"; 
+                    }
+                    return `<div class="flex items-center justify-between p-3 rounded-xl border ${optStyle}"><div class="flex items-center gap-3"><span class="w-6 h-6 flex items-center justify-center rounded-full bg-black/5 text-xs font-bold">${opt.key}</span><span class="text-sm">${escapeHtml(opt.text)}</span></div>${badge}</div>`;
+                }).join('');
+
+                revCard.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold ${isCorrect ? 'text-emerald-700 bg-emerald-100' : 'text-red-700 bg-red-100'} px-3 py-1 rounded-full">${isCorrect ? '✓ صحيح' : '✗ غير صحيح'}</span>
+                        ${q.week ? `<span class="text-xs text-gray-400">📅 الأسبوع ${q.week}</span>` : ''}
+                    </div>
+                    <h4 class="text-base font-bold">${index + 1}. ${escapeHtml(q.question)}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHtml}</div>
+                    <div class="p-4 rounded-xl bg-gray-50 border-r-4 border-blue-600 text-sm"><strong>💡 التفسير:</strong> ${escapeHtml(q.explanation.why_correct)}</div>
+                `;
+                reviewContainer.appendChild(revCard);
+            });
+
+            generateWeaknessAnalysis(categoryStats, score);
+
+            document.getElementById("exam-score-num").textContent = `${score} / ${totalQuestions}`;
+            document.getElementById("exam-score-percent").textContent = `${Math.round((score / totalQuestions) * 100)}%`;
+            document.getElementById("exam-active-card").classList.add("hidden");
+            document.getElementById("exam-result-card").classList.remove("hidden");
+            window.scrollTo({ top: document.getElementById("exam-view").offsetTop - 40, behavior: 'smooth' });
+        }
+
+        function generateWeaknessAnalysis(stats, score) {
+            const outputBox = document.getElementById("weakness-analysis-text");
+            if (score === 15) {
+                outputBox.innerHTML = "✨ <strong>أداء مذهل وعلامة كاملة!</strong> ليس لديك أي نقاط ضعف في هذا التحدي. استمر في الحفاظ على هذا المستوى الباهر 🚀";
+                return;
+            }
+
+            let worstCategory = null;
+            let maxWrongRatio = -1;
+
+            for (const [cat, data] of Object.entries(stats)) {
+                if (data.wrong > 0) {
+                    let ratio = data.wrong / data.total;
+                    if (ratio > maxWrongRatio) {
+                        maxWrongRatio = ratio;
+                        worstCategory = cat;
+                    }
+                }
+            }
+
+            if (worstCategory) {
+                outputBox.innerHTML = `⚠️ <strong>تحليل الأداء:</strong> نقاط أخطائك تتركز بشكل أكبر في أسئلة قسم <span class="text-indigo-600 font-bold">(${worstCategory})</span>. ركز على حل المزيد من أسئلة هذا القسم داخل البنك الكامل للتمكن منه تماماً.`;
+            } else {
+                outputBox.innerHTML = "🎯 <strong>تحليل الأداء:</strong> أخطاؤك متفرقة وبسيطة جداً، راجع تفاسير الأسئلة الخاطئة بالأسفل وستكون جاهزاً للاختبار القادم بنجاح.";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedded Systems & Robotics - المنصة التعليمية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; transition: background-color 0.3s, color 0.3s; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        .hover-scale { transition: transform 0.2s; }
+        .hover-scale:hover { transform: scale(1.03); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        html.dark body {
+            background-color: #0f172a !important;
+            color: #f3f4f6 !important;
+        }
+        html.dark .bg-white {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark header {
+            background-image: linear-gradient(to right, #1e293b, #0f172a) !important;
+        }
+        html.dark footer {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+        }
+        html.dark select, html.dark input[type="radio"] {
+            background-color: #334155 !important;
+            color: #ffffff !important;
+            border-color: #475569 !important;
+        }
+        html.dark .text-gray-800 { color: #f3f4f6 !important; }
+        html.dark .text-gray-600 { color: #cbd5e1 !important; }
+        html.dark .bg-gray-50 { background-color: #0f172a !important; }
+        html.dark .bg-gray-100 { background-color: #1e293b !important; }
+        html.dark .border-gray-100, html.dark .border-gray-200 { border-color: #334155 !important; }
+        html.dark .bg-blue-50 { background-color: #1e3a5f !important; }
+        html.dark .bg-indigo-50 { background-color: #1e2a5f !important; }
+        html.dark .bg-slate-50 { background-color: #1a1e2e !important; }
+        html.dark .bg-emerald-50 { background-color: #064e3b !important; }
+        html.dark .bg-amber-50 { background-color: #78350f !important; }
+        html.dark .bg-red-50 { background-color: #7f1d1d !important; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <div class="flex-grow flex flex-col">
+
+        <header class="bg-gradient-to-r from-purple-700 to-pink-700 text-white shadow-lg sticky top-0 z-50">
+            <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center justify-between w-full md:w-auto gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-white text-purple-700 p-2 rounded-xl font-bold text-xl shadow-inner">🤖</div>
+                        <div>
+                            <h1 class="text-xl font-bold tracking-wide">Embedded Systems & Robotics</h1>
+                            <p class="text-xs text-purple-200">أنظمة مدمجة، روبوتات، وإنترنت الأشياء</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="index.html" class="p-2 rounded-xl bg-purple-900/40 border border-purple-500/30 hover:bg-purple-800/60 transition text-sm" title="العودة لاختيار المسار">
+                            ⬅️
+                        </a>
+                        <button onclick="toggleDarkMode()" id="dark-mode-btn" class="p-2.5 rounded-xl bg-purple-900/40 border border-purple-500/30 hover:bg-purple-800/60 transition-all text-lg cursor-pointer" title="تبديل الوضع الليلي">
+                            🌙
+                        </button>
+                    </div>
+                </div>
+                
+                <nav class="flex flex-wrap justify-center bg-purple-900/40 p-1 rounded-xl border border-purple-500/30 gap-1 sm:gap-0">
+                    <button id="nav-summaries-btn" onclick="switchView('summaries')" class="px-4 py-2 rounded-lg font-medium text-sm transition-all bg-white text-purple-700 shadow-md">
+                        📚 ملخصات الأسابيع
+                    </button>
+                    <button id="nav-bank-btn" onclick="switchView('bank')" class="px-4 py-2 rounded-lg font-medium text-sm transition-all text-white hover:bg-purple-800/50">
+                        📂 بنك الأسئلة
+                    </button>
+                    <button id="nav-exam-btn" onclick="switchView('exam')" class="px-4 py-2 rounded-lg font-medium text-sm transition-all text-white hover:bg-purple-800/50">
+                        ⏱️ اختبر نفسك (15س)
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="container mx-auto px-4 py-8 flex-grow max-w-5xl">
+            
+            <!-- ====== SUMMARIES VIEW ====== -->
+            <section id="summaries-view" class="space-y-6 fade-in">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-2xl font-bold">ملخصات المنهج الأسبوعية</h2>
+                    <p class="text-sm text-gray-500 mt-1">تابع خطتك الدراسية أسبوع بأسبوع وقم بتحميل المحاضرات والملخصات.</p>
+                </div>
+                <div id="summaries-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- ====== BANK VIEW ====== -->
+            <section id="bank-view" class="hidden space-y-6 fade-in">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold">مستودع الأسئلة الشامل</h2>
+                        <p class="text-sm text-gray-500 mt-1">تصفح جميع الأسئلة المتوفرة واطلع على التحليل التفصيلي لكل إجابة.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2">
+                            <label for="category-filter" class="text-sm font-semibold text-gray-600 whitespace-nowrap">التصنيف:</label>
+                            <select id="category-filter" onchange="filterBankQuestions()" class="bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none">
+                                <option value="all">كل التصنيفات</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label for="week-filter" class="text-sm font-semibold text-gray-600 whitespace-nowrap">الأسبوع:</label>
+                            <select id="week-filter" onchange="filterBankQuestions()" class="bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none">
+                                <option value="all">كل الأسابيع</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div id="bank-questions-container" class="space-y-4"></div>
+            </section>
+
+            <!-- ====== EXAM VIEW ====== -->
+            <section id="exam-view" class="hidden space-y-6 fade-in">
+                <div id="exam-start-card" class="bg-white border p-8 rounded-2xl shadow-md text-center max-w-xl mx-auto space-y-6 my-8">
+                    <div class="w-16 h-16 bg-purple-50 text-purple-600 flex items-center justify-center rounded-full text-3xl mx-auto">⏱️</div>
+                    <div class="space-y-2">
+                        <h2 class="text-2xl font-bold">إعداد الاختبار العشوائي</h2>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            سيقوم النظام بسحب **15 سؤالاً عشوائياً** من الأسابيع التي تختارها.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-xl border text-right space-y-3">
+                        <span class="text-sm font-bold block text-gray-700">📚 اختر الأسابيع التي تريد الامتحان فيها:</span>
+                        <div class="flex flex-wrap gap-3 justify-center" id="week-selection-container"></div>
+                        <div class="flex items-center gap-4 justify-center mt-2">
+                            <button onclick="selectAllWeeks()" class="text-xs bg-blue-100 hover:bg-blue-200 text-blue-700 px-3 py-1 rounded-lg transition">✅ تحديد الكل</button>
+                            <button onclick="deselectAllWeeks()" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1 rounded-lg transition">❌ إلغاء الكل</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-xl border text-right space-y-3">
+                        <span class="text-sm font-bold block text-gray-700">⏰ هل تريد تشغيل مؤقت للاختبار؟</span>
+                        <div class="flex items-center gap-6">
+                            <label class="flex items-center gap-2 cursor-pointer text-sm">
+                                <input type="radio" name="timer-toggle" value="yes" checked class="w-4 h-4 text-purple-600">
+                                نعم، تشغيل مؤقت تنازلي (20 دقيقة)
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer text-sm">
+                                <input type="radio" name="timer-toggle" value="no" class="w-4 h-4 text-purple-600">
+                                لا، حل بدون وقت (مفتوح)
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="startExam()" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-xl transition-all shadow-md transform hover:-translate-y-0.5 cursor-pointer">
+                        ابدأ الاختبار الآن 🚀
+                    </button>
+                </div>
+
+                <div id="exam-active-card" class="hidden space-y-6">
+                    <div class="bg-white p-4 rounded-xl shadow-md border flex flex-col sm:flex-row justify-between items-center gap-4 sticky top-20 z-40 bg-opacity-95 backdrop-blur-sm">
+                        <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
+                            <span id="exam-progress-text" class="text-sm font-bold">السؤال 1 من 15</span>
+                            <span id="exam-timer-display" class="hidden text-sm font-bold bg-red-50 text-red-700 px-3 py-1 rounded-lg border border-red-200 animate-pulse">
+                                ⏳ الوقت المتبقي: 20:00
+                            </span>
+                        </div>
+                        <div class="w-full sm:w-1/3 bg-gray-100 h-2 rounded-full overflow-hidden">
+                            <div id="exam-progress-bar" class="bg-purple-600 h-full transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border space-y-2">
+                        <div class="flex justify-between items-center text-xs text-gray-500">
+                            <span class="font-bold">🗺️ خريطة الأسئلة المباشرة:</span>
+                            <div class="flex gap-3">
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 bg-yellow-400 rounded-sm"></span> مؤجل لـ مراجعة</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 bg-purple-600 rounded-sm"></span> تم حله</span>
+                            </div>
+                        </div>
+                        <div id="exam-navigation-map" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div id="exam-questions-container" class="space-y-6"></div>
+
+                    <div class="flex justify-end pt-4">
+                        <button onclick="submitExam()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5 cursor-pointer">
+                            إنهاء وتسليم الاختبار ✅
+                        </button>
+                    </div>
+                </div>
+
+                <div id="exam-result-card" class="hidden space-y-6">
+                    <div class="bg-white p-8 rounded-2xl shadow-md border text-center max-w-2xl mx-auto space-y-6">
+                        <h2 class="text-2xl font-bold">تم اكتمال الاختبار وتصحيحه!</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-gray-50 p-6 rounded-2xl border">
+                            <div class="text-center">
+                                <span class="text-xs font-bold text-gray-400 block mb-1">النتيجة الإجمالية</span>
+                                <span id="exam-score-num" class="text-4xl font-extrabold text-purple-600">0 / 15</span>
+                                <div id="exam-score-percent" class="text-xs font-semibold text-gray-500 mt-1">0%</div>
+                            </div>
+                            <div class="text-right border-r sm:border-r border-t sm:border-t-0 border-gray-200 pt-4 sm:pt-0 pr-0 sm:pr-4">
+                                <h4 class="text-sm font-bold text-purple-700 flex items-center gap-1">🤖 مستشار الذكاء الاصطناعي:</h4>
+                                <p id="weakness-analysis-text" class="text-xs text-gray-600 mt-1.5 leading-relaxed">جاري تحليل أدائك...</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 justify-center">
+                            <button onclick="startExam()" class="bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2.5 px-5 rounded-xl text-sm transition-all cursor-pointer">🔄 إعادة الاختبار</button>
+                            <button onclick="switchView('bank')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2.5 px-5 rounded-xl text-sm transition-all cursor-pointer">📂 الانتقال للبنك</button>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="text-lg font-bold mt-8 mb-2">📋 مراجعة وتفنيد إجاباتك بالتفصيل:</h3>
+                        <div id="exam-review-container" class="space-y-4"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-white border-t border-gray-200 mt-12 py-6 text-center text-sm text-gray-400">
+            <div class="container mx-auto px-4">منصة بنك الأسئلة والملخصات المتكاملة والمتقدمة © 2026</div>
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        //  DATA - EMBEDDED SYSTEMS (MOCK DATA)
+        // ============================================================
+        
+        const weeklySummaries = [
+            {
+                id: 1,
+                title: "Week 1 - مقدمة في الأنظمة المدمجة",
+                description: "تعريف الأنظمة المدمجة، مكوناتها الأساسية، والمجالات التي تستخدم فيها. مقدمة عن المتحكمات الدقيقة (Microcontrollers) والمعالجات (Processors).",
+                drive_link: "#"
+            },
+            {
+                id: 2,
+                title: "Week 2 - أساسيات البرمجة المدمجة",
+                description: "مقدمة في لغات البرمجة المستخدمة في الأنظمة المدمجة (C، C++، Assembly). أساسيات التعامل مع المنافذ (Ports) والمقاطعات (Interrupts).",
+                drive_link: "#"
+            },
+            {
+                id: 3,
+                title: "Week 3 - المتحكمات الدقيقة (Microcontrollers)",
+                description: "شرح معمق عن عائلة Arduino و Raspberry Pi. مقارنة بينهما واستخدامات كل منهما في المشاريع العملية.",
+                drive_link: "#"
+            },
+            {
+                id: 4,
+                title: "Week 4 -传感 واستشعار (Sensors & Actuators)",
+                description: "أنواع الحساسات (Sensors) والمشغلات (Actuators) المستخدمة في الأنظمة المدمجة. كيفية قراءة البيانات من الحساسات والتحكم في المشغلات.",
+                drive_link: "#"
+            },
+            {
+                id: 5,
+                title: "Week 5 - الاتصالات في الأنظمة المدمجة",
+                description: "بروتوكولات الاتصال المستخدمة: UART، I2C، SPI، و Bluetooth. كيفية نقل البيانات بين المكونات المختلفة.",
+                drive_link: "#"
+            },
+            {
+                id: 6,
+                title: "Week 6 - إنترنت الأشياء (IoT)",
+                description: "مقدمة في إنترنت الأشياء، كيفية ربط الأنظمة المدمجة بالإنترنت، واستخدام منصات مثل AWS IoT و Google Cloud IoT.",
+                drive_link: "#"
+            },
+            {
+                id: 7,
+                title: "Week 7 - الروبوتات الأساسية",
+                description: "أساسيات الروبوتات، مكونات الروبوت، كيفية التحكم في المحركات، وبرمجة الروبوتات البسيطة باستخدام Arduino.",
+                drive_link: "#"
+            },
+            {
+                id: 8,
+                title: "Week 8 - المشروع النهائي",
+                description: "تجميع كل المفاهيم السابقة في مشروع متكامل: نظام تحكم ذكي باستخدام الأنظمة المدمجة والروبوتات.",
+                drive_link: "#"
+            }
+        ];
+
+        const questionsData = [
+            {
+                "id": 1,
+                "week": 1,
+                "question": "ما هو المتحكم الدقيق (Microcontroller)؟",
+                "options": [
+                    {"key": "A", "text": "جهاز كمبيوتر متكامل على شريحة واحدة مع معالج وذاكرة ومنافذ إدخال/إخراج"},
+                    {"key": "B", "text": "نوع من أنواع الحساسات الإلكترونية"},
+                    {"key": "C", "text": "برنامج يستخدم لتصميم الدوائر الإلكترونية"},
+                    {"key": "D", "text": "نوع من أنواع البطاريات القابلة للشحن"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "المتحكم الدقيق هو شريحة إلكترونية تحتوي على معالج وذاكرة ومنافذ I/O في شريحة واحدة، مما يجعله مثاليًا للأنظمة المدمجة.",
+                    "why_others_incorrect": {
+                        "B": "الحساسات هي مكونات منفصلة، وليست متحكمات دقيقة.",
+                        "C": "برامج التصميم هي أدوات برمجية منفصلة.",
+                        "D": "البطاريات هي مصادر طاقة، وليست متحكمات."
+                    }
+                },
+                "metadata": { "category": "Embedded Basics", "difficulty": "Easy" }
+            },
+            {
+                "id": 2,
+                "week": 1,
+                "question": "ما الفرق بين المعالج (Processor) والمتحكم الدقيق (Microcontroller)؟",
+                "options": [
+                    {"key": "A", "text": "المتحكم الدقيق يحتوي على ذاكرة ومنافذ I/O مدمجة، بينما المعالج يحتاج إلى مكونات خارجية"},
+                    {"key": "B", "text": "المعالج أسرع من المتحكم الدقيق في جميع التطبيقات"},
+                    {"key": "C", "text": "المتحكم الدقيق يستخدم فقط في الهواتف الذكية"},
+                    {"key": "D", "text": "لا يوجد فرق بينهما"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "المتحكم الدقيق يدمج المعالج والذاكرة ومنافذ I/O في شريحة واحدة، بينما المعالج يحتاج إلى مكونات خارجية.",
+                    "why_others_incorrect": {
+                        "B": "السرعة تعتمد على التطبيق، ليس دائمًا المعالج أسرع.",
+                        "C": "المتحكمات الدقيقة تستخدم في مجالات متعددة وليس فقط الهواتف.",
+                        "D": "هناك فروق واضحة بينهما في التصميم والاستخدام."
+                    }
+                },
+                "metadata": { "category": "Embedded Basics", "difficulty": "Easy" }
+            },
+            {
+                "id": 3,
+                "week": 2,
+                "question": "ما هي المقاطعة (Interrupt) في الأنظمة المدمجة؟",
+                "options": [
+                    {"key": "A", "text": "إشارة تخبر المعالج بحدوث حدث يحتاج إلى معالجة فورية"},
+                    {"key": "B", "text": "نوع من أنواع الذاكرة المؤقتة"},
+                    {"key": "C", "text": "خطأ في البرمجة يوقف النظام"},
+                    {"key": "D", "text": "أمر يوقف تشغيل النظام بشكل كامل"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "المقاطعة هي آلية تخبر المعالج بحدوث حدث مهم يحتاج إلى معالجة فورية، مثل الضغط على زر أو وصول بيانات جديدة.",
+                    "why_others_incorrect": {
+                        "B": "المقاطعة ليست نوعًا من الذاكرة.",
+                        "C": "المقاطعة ليست خطأ، بل آلية مبرمجة.",
+                        "D": "المقاطعة لا توقف النظام بشكل كامل، بل توقف التنفيذ الحالي مؤقتًا."
+                    }
+                },
+                "metadata": { "category": "Embedded Programming", "difficulty": "Medium" }
+            },
+            {
+                "id": 4,
+                "week": 3,
+                "question": "أي من التالي يستخدم عادة في مشاريع Arduino؟",
+                "options": [
+                    {"key": "A", "text": "لغة C++ المبسطة مع مكتبات Arduino"},
+                    {"key": "B", "text": "لغة Python فقط"},
+                    {"key": "C", "text": "لغة Java فقط"},
+                    {"key": "D", "text": "لغة Assembly فقط"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "Arduino يستخدم لغة C++ مع مكتبات مبسطة تسهل البرمجة للمبتدئين والمحترفين على حد سواء.",
+                    "why_others_incorrect": {
+                        "B": "Python يمكن استخدامه مع بعض المنصات لكن ليس الأساسي.",
+                        "C": "Java ليست اللغة الأساسية لـ Arduino.",
+                        "D": "Assembly نادرًا ما يستخدم مع Arduino."
+                    }
+                },
+                "metadata": { "category": "Embedded Platforms", "difficulty": "Easy" }
+            },
+            {
+                "id": 5,
+                "week": 4,
+                "question": "ما هي وظيفة الحساس (Sensor) في النظام المدمج؟",
+                "options": [
+                    {"key": "A", "text": "تحويل الظواهر الفيزيائية إلى إشارات كهربائية يمكن قراءتها"},
+                    {"key": "B", "text": "تخزين البيانات بشكل دائم"},
+                    {"key": "C", "text": "تشغيل المحركات والمشغلات"},
+                    {"key": "D", "text": "عرض المعلومات على شاشات العرض"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "الحساسات تقوم بتحويل الظواهر الفيزيائية (مثل الحرارة، الضوء، الضغط) إلى إشارات كهربائية يمكن للمتحكم قراءتها.",
+                    "why_others_incorrect": {
+                        "B": "تخزين البيانات هو وظيفة الذاكرة.",
+                        "C": "تشغيل المحركات هو وظيفة المشغلات (Actuators).",
+                        "D": "عرض المعلومات هو وظيفة شاشات العرض."
+                    }
+                },
+                "metadata": { "category": "Sensors", "difficulty": "Easy" }
+            },
+            {
+                "id": 6,
+                "week": 5,
+                "question": "ما هو بروتوكول I2C المستخدم في الأنظمة المدمجة؟",
+                "options": [
+                    {"key": "A", "text": "بروتوكول اتصال تسلسلي يسمح بالتواصل مع عدة أجهزة باستخدام سلكين فقط"},
+                    {"key": "B", "text": "نوع من أنواع ذاكرة الوصول العشوائي"},
+                    {"key": "C", "text": "لغة برمجة خاصة بالأنظمة المدمجة"},
+                    {"key": "D", "text": "نظام تشغيل للروبوتات"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "I2C هو بروتوكول اتصال تسلسلي يستخدم سلكين (البيانات والساعة) للتواصل مع عدة أجهزة على نفس الناقل.",
+                    "why_others_incorrect": {
+                        "B": "I2C ليس نوعًا من الذاكرة.",
+                        "C": "I2C هو بروتوكول اتصال وليس لغة برمجة.",
+                        "D": "I2C ليس نظام تشغيل."
+                    }
+                },
+                "metadata": { "category": "Communication", "difficulty": "Medium" }
+            },
+            {
+                "id": 7,
+                "week": 6,
+                "question": "ما هو إنترنت الأشياء (IoT)؟",
+                "options": [
+                    {"key": "A", "text": "شبكة من الأجهزة المتصلة بالإنترنت التي يمكنها جمع وتبادل البيانات"},
+                    {"key": "B", "text": "نوع من أنواع الحساسات اللاسلكية"},
+                    {"key": "C", "text": "لغة برمجة جديدة"},
+                    {"key": "D", "text": "نظام تشغيل للهواتف الذكية"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "إنترنت الأشياء هو مفهوم يشير إلى شبكة من الأجهزة المترابطة التي يمكنها جمع البيانات وتبادلها عبر الإنترنت.",
+                    "why_others_incorrect": {
+                        "B": "IoT هو مفهوم أوسع من مجرد حساسات.",
+                        "C": "IoT ليس لغة برمجة.",
+                        "D": "IoT ليس نظام تشغيل."
+                    }
+                },
+                "metadata": { "category": "IoT", "difficulty": "Easy" }
+            },
+            {
+                "id": 8,
+                "week": 7,
+                "question": "ما هي المكونات الأساسية للروبوت؟",
+                "options": [
+                    {"key": "A", "text": "المتحكم، المحركات، الحساسات، مصدر الطاقة، والهيكل الميكانيكي"},
+                    {"key": "B", "text": "لوحة مفاتيح وشاشة فقط"},
+                    {"key": "C", "text": "بطارية وسماعات فقط"},
+                    {"key": "D", "text": "كاميرا وميكروفون فقط"}
+                ],
+                "correct_answer": "A",
+                "explanation": {
+                    "why_correct": "الروبوت يتكون من مكونات أساسية: متحكم للتحكم، محركات للحركة، حساسات للاستشعار، مصدر طاقة، وهيكل ميكانيكي.",
+                    "why_others_incorrect": {
+                        "B": "لوحة المفاتيح والشاشة ليست مكونات أساسية للروبوت.",
+                        "C": "البطارية مهمة لكن ليست المكون الوحيد.",
+                        "D": "الكاميرا والميكروفون اختيارية وليست أساسية."
+                    }
+                },
+                "metadata": { "category": "Robotics", "difficulty": "Easy" }
+            }
+        ];
+
+        // ============================================================
+        //  MAIN APPLICATION LOGIC (نفس الكود المستخدم في data-science)
+        // ============================================================
+        
+        let globalQuestions = [];
+        let currentExamQuestions = [];
+        let bookmarkedQuestions = new Set();
+        let examTimerInterval = null;
+        let examTimeLeft = 20 * 60;
+        let selectedWeeks = new Set();
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return text.toString()
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const btn = document.getElementById("dark-mode-btn");
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                btn.textContent = "🌙";
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                btn.textContent = "☀️";
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function shuffleArray(array) {
+            return [...array].sort(() => 0.5 - Math.random());
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                const btn = document.getElementById("dark-mode-btn");
+                if (btn) btn.textContent = "☀️";
+            } else {
+                document.documentElement.classList.remove('dark');
+                const btn = document.getElementById("dark-mode-btn");
+                if (btn) btn.textContent = "🌙";
+            }
+            
+            globalQuestions = questionsData;
+            renderWeeklySummaries();
+            populateFilters();
+            populateWeekSelection();
+            renderBankQuestions('all', 'all');
+        });
+
+        function renderWeeklySummaries() {
+            const container = document.getElementById("summaries-container");
+            if (!container) return;
+            container.innerHTML = "";
+            weeklySummaries.forEach(week => {
+                const card = document.createElement("div");
+                card.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between hover:shadow-md transition-all border-r-4 border-r-purple-600";
+                card.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-center">
+                            <h3 class="font-bold text-base md:text-lg">${week.title}</h3>
+                            <span class="text-xs font-semibold bg-purple-50 text-purple-700 px-2.5 py-1 rounded-full">${week.drive_link === '#' ? '📝 قيد التجهيز' : 'جاهز 📥'}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed">${week.description}</p>
+                    </div>
+                    <div class="pt-4 mt-4 border-t border-gray-100 flex justify-end">
+                        ${week.drive_link === '#' ? 
+                            `<span class="text-xs text-gray-400">⏳ سيتم إضافة الرابط قريباً</span>` :
+                            `<a href="${week.drive_link}" target="_blank" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition-all shadow-sm">
+                                فتح في Google Drive 📁
+                            </a>`
+                        }
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function populateFilters() {
+            const categoryFilter = document.getElementById("category-filter");
+            if (!categoryFilter) return;
+            
+            const oldCategoryOptions = categoryFilter.querySelectorAll('option:not([value="all"])');
+            oldCategoryOptions.forEach(opt => opt.remove());
+            
+            const categories = [...new Set(globalQuestions.map(q => q.metadata?.category).filter(Boolean))];
+            categories.forEach(cat => {
+                const opt = document.createElement("option");
+                opt.value = cat; 
+                opt.textContent = cat;
+                categoryFilter.appendChild(opt);
+            });
+
+            const weekFilter = document.getElementById("week-filter");
+            if (!weekFilter) return;
+            
+            const oldWeekOptions = weekFilter.querySelectorAll('option:not([value="all"])');
+            oldWeekOptions.forEach(opt => opt.remove());
+            
+            const weeks = [...new Set(globalQuestions.map(q => q.week).filter(w => w !== undefined && w !== null))];
+            weeks.sort((a, b) => a - b);
+            weeks.forEach(week => {
+                const opt = document.createElement("option");
+                opt.value = week;
+                opt.textContent = `الأسبوع ${week}`;
+                weekFilter.appendChild(opt);
+            });
+        }
+
+        function filterBankQuestions() {
+            const category = document.getElementById("category-filter")?.value || 'all';
+            const week = document.getElementById("week-filter")?.value || 'all';
+            renderBankQuestions(category, week);
+        }
+
+        function renderBankQuestions(category, week) {
+            const container = document.getElementById("bank-questions-container");
+            if (!container) return;
+            container.innerHTML = "";
+            
+            let filtered = globalQuestions;
+            
+            if (category !== 'all') {
+                filtered = filtered.filter(q => q.metadata?.category === category);
+            }
+            
+            if (week !== 'all') {
+                filtered = filtered.filter(q => q.week == week);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-2xl border border-gray-100">
+                        <div class="text-4xl mb-3">🔍</div>
+                        <p class="text-gray-500">لا توجد أسئلة تطابق معايير التصفية المحددة</p>
+                        <button onclick="document.getElementById('category-filter').value='all';document.getElementById('week-filter').value='all';filterBankQuestions();" class="mt-3 text-sm text-purple-600 hover:underline">إعادة تعيين الفلتر</button>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(q => {
+                const card = document.createElement("div");
+                card.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4";
+                let optionsHtml = q.options.map(opt => `
+                    <div class="flex items-center gap-3 p-3 rounded-xl border border-gray-100 bg-gray-50/50">
+                        <span class="w-7 h-7 flex items-center justify-center rounded-full bg-purple-50 text-purple-700 font-bold text-xs">${opt.key}</span>
+                        <span class="text-sm font-medium">${escapeHtml(opt.text)}</span>
+                    </div>
+                `).join('');
+
+                let incorrectAnalysisHtml = "";
+                if (q.explanation.why_others_incorrect) {
+                    for (const [key, text] of Object.entries(q.explanation.why_others_incorrect)) {
+                        incorrectAnalysisHtml += `<li class="text-sm text-gray-600"><strong class="text-red-500">(${key}):</strong> ${escapeHtml(text)}</li>`;
+                    }
+                }
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">${q.metadata?.category || 'عام'}</span>
+                        <div class="flex gap-2">
+                            ${q.week ? `<span class="text-xs font-medium bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full">📅 الأسبوع ${q.week}</span>` : ''}
+                            <span class="text-xs font-medium text-gray-400">#${q.id}</span>
+                        </div>
+                    </div>
+                    <h4 class="text-base font-bold leading-relaxed">${escapeHtml(q.question)}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">${optionsHtml}</div>
+                    <div class="pt-2">
+                        <button onclick="toggleExplanation(${q.id})" class="text-xs font-bold text-purple-600 bg-purple-50 hover:bg-purple-100 px-4 py-2 rounded-xl transition-all cursor-pointer">👁️ إظهار التحليل وتفنيد الخيارات</button>
+                    </div>
+                    <div id="exp-${q.id}" class="hidden p-4 rounded-xl bg-slate-50 border-r-4 border-purple-600 space-y-3 mt-2">
+                        <div>
+                            <h5 class="text-sm font-bold text-emerald-700">✅ سبب صحة الإجابة (${q.correct_answer}):</h5>
+                            <p class="text-sm mt-0.5">${escapeHtml(q.explanation.why_correct)}</p>
+                        </div>
+                        ${incorrectAnalysisHtml ? `<div class="pt-2 border-t border-gray-200"><h5 class="text-sm font-bold text-amber-700">❌ تفنيد الباقي:</h5><ul class="space-y-1 list-disc list-inside">${incorrectAnalysisHtml}</ul></div>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleExplanation(id) { 
+            const el = document.getElementById(`exp-${id}`);
+            if (el) el.classList.toggle("hidden"); 
+        }
+
+        function switchView(view) {
+            const views = { 
+                summaries: document.getElementById("summaries-view"), 
+                bank: document.getElementById("bank-view"), 
+                exam: document.getElementById("exam-view") 
+            };
+            const btns = { 
+                summaries: document.getElementById("nav-summaries-btn"), 
+                bank: document.getElementById("nav-bank-btn"), 
+                exam: document.getElementById("nav-exam-btn") 
+            };
+
+            Object.keys(views).forEach(k => {
+                if (views[k]) views[k].classList.add("hidden");
+            });
+            Object.keys(btns).forEach(k => {
+                if (btns[k]) btns[k].className = "px-4 py-2 rounded-lg font-medium text-sm transition-all text-white hover:bg-purple-800/50";
+            });
+
+            if (views[view]) views[view].classList.remove("hidden");
+            if (btns[view]) btns[view].className = "px-4 py-2 rounded-lg font-medium text-sm transition-all bg-white text-purple-700 shadow-md";
+
+            if (view === 'bank') filterBankQuestions();
+        }
+
+        function populateWeekSelection() {
+            const container = document.getElementById('week-selection-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            const weeks = [...new Set(globalQuestions.map(q => q.week).filter(w => w !== undefined && w !== null))];
+            weeks.sort((a, b) => a - b);
+            
+            if (weeks.length === 0) {
+                container.innerHTML = '<span class="text-sm text-gray-400">لا توجد أسابيع متوفرة</span>';
+                return;
+            }
+            
+            const allDiv = document.createElement('div');
+            allDiv.className = 'flex items-center gap-2';
+            allDiv.innerHTML = `
+                <input type="checkbox" id="week-all" checked onchange="toggleAllWeeks(this.checked)" class="w-4 h-4 text-purple-600 rounded">
+                <label for="week-all" class="text-sm font-semibold text-purple-600">📅 كل الأسابيع</label>
+            `;
+            container.appendChild(allDiv);
+            
+            weeks.forEach(week => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center gap-2';
+                div.innerHTML = `
+                    <input type="checkbox" id="week-${week}" checked onchange="updateWeekSelection()" class="week-checkbox w-4 h-4 text-purple-600 rounded" value="${week}">
+                    <label for="week-${week}" class="text-sm">الأسبوع ${week}</label>
+                `;
+                container.appendChild(div);
+            });
+            
+            updateWeekSelection();
+        }
+
+        function toggleAllWeeks(checked) {
+            const checkboxes = document.querySelectorAll('.week-checkbox');
+            checkboxes.forEach(cb => cb.checked = checked);
+            updateWeekSelection();
+        }
+
+        function selectAllWeeks() {
+            const allCheckbox = document.getElementById('week-all');
+            if (allCheckbox) allCheckbox.checked = true;
+            toggleAllWeeks(true);
+        }
+
+        function deselectAllWeeks() {
+            const allCheckbox = document.getElementById('week-all');
+            if (allCheckbox) allCheckbox.checked = false;
+            toggleAllWeeks(false);
+        }
+
+        function updateWeekSelection() {
+            selectedWeeks.clear();
+            const checkboxes = document.querySelectorAll('.week-checkbox:checked');
+            checkboxes.forEach(cb => {
+                selectedWeeks.add(parseInt(cb.value));
+            });
+            
+            const allCheckbox = document.getElementById('week-all');
+            const allWeekCheckboxes = document.querySelectorAll('.week-checkbox');
+            const allChecked = allWeekCheckboxes.length > 0 && 
+                               allWeekCheckboxes.length === document.querySelectorAll('.week-checkbox:checked').length;
+            if (allCheckbox) allCheckbox.checked = allChecked;
+        }
+
+        function startExam() {
+            if (selectedWeeks.size === 0) {
+                alert('⚠️ من فضلك اختر أسبوعاً واحداً على الأقل للاختبار!');
+                return;
+            }
+            
+            document.getElementById("exam-start-card").classList.add("hidden");
+            document.getElementById("exam-result-card").classList.add("hidden");
+            document.getElementById("exam-active-card").classList.remove("hidden");
+
+            bookmarkedQuestions.clear();
+            clearInterval(examTimerInterval);
+
+            let availableQuestions = globalQuestions.filter(q => {
+                if (!q.week) return true;
+                return selectedWeeks.has(q.week);
+            });
+            
+            if (availableQuestions.length < 15) {
+                alert(`⚠️ عدد الأسئلة المتوفرة (${availableQuestions.length}) أقل من 15 سؤالاً. سيتم عرض ما هو متاح.`);
+            }
+            
+            const questionCount = Math.min(15, availableQuestions.length);
+            currentExamQuestions = shuffleArray(availableQuestions).slice(0, questionCount);
+            
+            document.getElementById("exam-progress-text").textContent = `السؤال 1 من ${currentExamQuestions.length}`;
+            
+            const useTimer = document.querySelector('input[name="timer-toggle"]:checked').value === 'yes';
+            const timerDisplay = document.getElementById("exam-timer-display");
+            
+            if (useTimer) {
+                examTimeLeft = 20 * 60;
+                timerDisplay.classList.remove("hidden");
+                startExamTimer();
+            } else {
+                timerDisplay.classList.add("hidden");
+            }
+
+            renderExamQuestions();
+            renderExamNavigationMap();
+            updateExamProgress(0);
+        }
+
+        function startExamTimer() {
+            const timerDisplay = document.getElementById("exam-timer-display");
+            examTimerInterval = setInterval(() => {
+                examTimeLeft--;
+                if (examTimeLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    alert("⏱️ انتهى وقت الاختبار! سيتم تسليم إجاباتك الحالية تلقائياً.");
+                    submitExam();
+                    return;
+                }
+                const minutes = Math.floor(examTimeLeft / 60);
+                const seconds = examTimeLeft % 60;
+                timerDisplay.textContent = `⏳ الوقت المتبقي: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            }, 1000);
+        }
+
+        function renderExamNavigationMap() {
+            const mapContainer = document.getElementById("exam-navigation-map");
+            mapContainer.innerHTML = "";
+            currentExamQuestions.forEach((_, index) => {
+                const btn = document.createElement("button");
+                btn.id = `map-btn-${index}`;
+                btn.onclick = () => { 
+                    const el = document.getElementById(`exam-q-box-${index}`);
+                    if (el) window.scrollTo({ top: el.offsetTop - 150, behavior: 'smooth' });
+                };
+                btn.className = "w-8 h-8 rounded-lg font-bold text-xs border border-gray-300 bg-gray-50 text-gray-700 transition-all cursor-pointer";
+                btn.textContent = index + 1;
+                mapContainer.appendChild(btn);
+            });
+        }
+
+        function toggleBookmark(index) {
+            const mapBtn = document.getElementById(`map-btn-${index}`);
+            const bmkBtn = document.getElementById(`bmk-action-btn-${index}`);
+            
+            if (bookmarkedQuestions.has(index)) {
+                bookmarkedQuestions.delete(index);
+                if (bmkBtn) {
+                    bmkBtn.textContent = "🔖 تمييز للمراجعة اللاحقة";
+                    bmkBtn.className = "text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200";
+                }
+                const hasAnswered = document.querySelector(`input[name="exam-q-${index}"]:checked`);
+                mapBtn.className = hasAnswered ? "w-8 h-8 rounded-lg font-bold text-xs bg-purple-600 text-white" : "w-8 h-8 rounded-lg font-bold text-xs border bg-gray-50 text-gray-700";
+            } else {
+                bookmarkedQuestions.add(index);
+                if (bmkBtn) {
+                    bmkBtn.textContent = "⭐ معلّم ومؤجل للمراجعة";
+                    bmkBtn.className = "text-xs font-semibold text-white bg-yellow-500 px-3 py-1.5 rounded-lg shadow-sm";
+                }
+                mapBtn.className = "w-8 h-8 rounded-lg font-bold text-xs bg-yellow-400 text-slate-900 font-extrabold animate-bounce";
+            }
+        }
+
+        function renderExamQuestions() {
+            const container = document.getElementById("exam-questions-container");
+            container.innerHTML = "";
+            currentExamQuestions.forEach((q, index) => {
+                const card = document.createElement("div");
+                card.id = `exam-q-box-${index}`;
+                card.className = "bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4 relative";
+                
+                let optionsHtml = q.options.map(opt => `
+                    <label class="flex items-center gap-3 p-3 rounded-xl border border-gray-200 hover:bg-purple-50/50 cursor-pointer transition-all">
+                        <input type="radio" name="exam-q-${index}" value="${opt.key}" onchange="trackProgress(${index})" class="w-4 h-4 text-purple-600">
+                        <span class="w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 font-bold text-xs">${opt.key}</span>
+                        <span class="text-sm font-medium">${escapeHtml(opt.text)}</span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-center gap-2">
+                        <span class="text-xs font-bold text-gray-400 bg-gray-100 px-2.5 py-1 rounded-md">السؤال ${index + 1}</span>
+                        ${q.week ? `<span class="text-xs font-medium bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-md">📅 الأسبوع ${q.week}</span>` : ''}
+                        <button id="bmk-action-btn-${index}" onclick="toggleBookmark(${index})" class="text-xs font-semibold text-amber-600 bg-amber-50 px-3 py-1.5 rounded-lg border border-amber-200 transition-all cursor-pointer">
+                            🔖 تمييز للمراجعة اللاحقة
+                        </button>
+                    </div>
+                    <h4 class="text-base font-bold">${escapeHtml(q.question)}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">${optionsHtml}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function trackProgress(qIndex) {
+            if (!bookmarkedQuestions.has(qIndex)) {
+                const mapBtn = document.getElementById(`map-btn-${qIndex}`);
+                if (mapBtn) mapBtn.className = "w-8 h-8 rounded-lg font-bold text-xs bg-purple-600 text-white transition-all";
+            }
+            let answered = 0;
+            currentExamQuestions.forEach((_, i) => { 
+                if (document.querySelector(`input[name="exam-q-${i}"]:checked`)) answered++; 
+            });
+            updateExamProgress(answered);
+        }
+
+        function updateExamProgress(count) {
+            const total = currentExamQuestions.length;
+            document.getElementById("exam-progress-text").textContent = `تم حل ${count} من أصل ${total} سؤال`;
+            document.getElementById("exam-progress-bar").style.width = `${(count / total) * 100}%`;
+        }
+
+        function submitExam() {
+            clearInterval(examTimerInterval);
+            let score = 0;
+            const reviewContainer = document.getElementById("exam-review-container");
+            reviewContainer.innerHTML = "";
+
+            let categoryStats = {};
+            const totalQuestions = currentExamQuestions.length;
+
+            currentExamQuestions.forEach((q, index) => {
+                const cat = q.metadata?.category || 'عام';
+                if (!categoryStats[cat]) categoryStats[cat] = { total: 0, wrong: 0 };
+                categoryStats[cat].total++;
+
+                const selected = document.querySelector(`input[name="exam-q-${index}"]:checked`);
+                const userAns = selected ? selected.value : null;
+                const isCorrect = userAns === q.correct_answer;
+
+                if (isCorrect) {
+                    score++;
+                } else {
+                    categoryStats[cat].wrong++;
+                }
+
+                const revCard = document.createElement("div");
+                revCard.className = `p-6 rounded-2xl border bg-white space-y-4 ${isCorrect ? 'border-emerald-200 bg-emerald-50/10' : 'border-red-200 bg-red-50/10'}`;
+
+                let optionsHtml = q.options.map(opt => {
+                    let optStyle = "border-gray-100 bg-gray-50/40 text-gray-700";
+                    let badge = "";
+                    if (opt.key === q.correct_answer) { 
+                        optStyle = "border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold"; 
+                        badge = " <span class='text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-md'>الإجابة الصحيحة</span>"; 
+                    }
+                    else if (opt.key === userAns) { 
+                        optStyle = "border-red-300 bg-red-50 text-red-900 font-semibold"; 
+                        badge = " <span class='text-xs bg-red-600 text-white px-2 py-0.5 rounded-md'>إجابتك</span>"; 
+                    }
+                    return `<div class="flex items-center justify-between p-3 rounded-xl border ${optStyle}"><div class="flex items-center gap-3"><span class="w-6 h-6 flex items-center justify-center rounded-full bg-black/5 text-xs font-bold">${opt.key}</span><span class="text-sm">${escapeHtml(opt.text)}</span></div>${badge}</div>`;
+                }).join('');
+
+                revCard.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold ${isCorrect ? 'text-emerald-700 bg-emerald-100' : 'text-red-700 bg-red-100'} px-3 py-1 rounded-full">${isCorrect ? '✓ صحيح' : '✗ غير صحيح'}</span>
+                        ${q.week ? `<span class="text-xs text-gray-400">📅 الأسبوع ${q.week}</span>` : ''}
+                    </div>
+                    <h4 class="text-base font-bold">${index + 1}. ${escapeHtml(q.question)}</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${optionsHtml}</div>
+                    <div class="p-4 rounded-xl bg-gray-50 border-r-4 border-purple-600 text-sm"><strong>💡 التفسير:</strong> ${escapeHtml(q.explanation.why_correct)}</div>
+                `;
+                reviewContainer.appendChild(revCard);
+            });
+
+            generateWeaknessAnalysis(categoryStats, score);
+
+            document.getElementById("exam-score-num").textContent = `${score} / ${totalQuestions}`;
+            document.getElementById("exam-score-percent").textContent = `${Math.round((score / totalQuestions) * 100)}%`;
+            document.getElementById("exam-active-card").classList.add("hidden");
+            document.getElementById("exam-result-card").classList.remove("hidden");
+            window.scrollTo({ top: document.getElementById("exam-view").offsetTop - 40, behavior: 'smooth' });
+        }
+
+        function generateWeaknessAnalysis(stats, score) {
+            const outputBox = document.getElementById("weakness-analysis-text");
+            if (score === 15) {
+                outputBox.innerHTML = "✨ <strong>أداء مذهل وعلامة كاملة!</strong> ليس لديك أي نقاط ضعف في هذا التحدي. استمر في الحفاظ على هذا المستوى الباهر 🚀";
+                return;
+            }
+
+            let worstCategory = null;
+            let maxWrongRatio = -1;
+
+            for (const [cat, data] of Object.entries(stats)) {
+                if (data.wrong > 0) {
+                    let ratio = data.wrong / data.total;
+                    if (ratio > maxWrongRatio) {
+                        maxWrongRatio = ratio;
+                        worstCategory = cat;
+                    }
+                }
+            }
+
+            if (worstCategory) {
+                outputBox.innerHTML = `⚠️ <strong>تحليل الأداء:</strong> نقاط أخطائك تتركز بشكل أكبر في أسئلة قسم <span class="text-purple-600 font-bold">(${worstCategory})</span>. ركز على حل المزيد من أسئلة هذا القسم داخل البنك الكامل للتمكن منه تماماً.`;
+            } else {
+                outputBox.innerHTML = "🎯 <strong>تحليل الأداء:</strong> أخطاؤك متفرقة وبسيطة جداً، راجع تفاسير الأسئلة الخاطئة بالأسفل وستكون جاهزاً للاختبار القادم بنجاح.";
+            }
+        }
+    </script>
+</body>
+</html>
